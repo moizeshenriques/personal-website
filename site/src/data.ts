@@ -219,7 +219,7 @@ const data: SiteData = {
       n: "02",
       title: "Personal Website",
       status: "completed",
-      repo: "",
+      repo: "https://github.com/moizeshenriques/personal-website",
       kicker: "Design — Portfolio",
       stack: ["React", "TypeScript", "Vite", "i18n"],
       blurb:

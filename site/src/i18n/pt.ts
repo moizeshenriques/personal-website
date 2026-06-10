@@ -131,7 +131,7 @@ const ptData: SiteData = {
       n: "02",
       title: "Site Pessoal",
       status: "completed",
-      repo: "",
+      repo: "https://github.com/moizeshenriques/personal-website",
       kicker: "Design — Portfólio",
       stack: ["React", "TypeScript", "Vite", "i18n"],
       blurb:
