@@ -1,0 +1,620 @@
+/* ── Google Fonts ─────────────────────────────────────── */
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap");
+
+/* ── Design tokens (midnight theme — default) ─────────── */
+:root {
+  --paper: #0c1a2e;
+  --paper-2: #14253e;
+  --ink: #c8ede0;
+  --ink-soft: #8fb9ab;
+  --ink-mute: #5d8275;
+  --mint: oklch(82% 0.13 165);
+  --coral: oklch(76% 0.14 32);
+  --electric: oklch(82% 0.22 150);
+  --hairline: rgba(200, 237, 224, 0.13);
+  --card-bg: rgba(200, 237, 224, 0.035);
+  --paper-rgb: 12, 26, 46;
+
+  --max: 780px;
+}
+
+/* ── Reset / base ─────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.terminal-on {
+  overflow: hidden;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::selection {
+  background: var(--mint);
+  color: var(--paper);
+}
+
+.mono {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--ink-mute);
+  transition: color 0.15s, border-color 0.15s;
+}
+
+a:hover {
+  color: var(--coral);
+  border-bottom-color: var(--coral);
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+/* ── Focus-visible rings (keyboard nav / a11y) ────────── */
+/* Only show rings for keyboard navigation, not mouse clicks */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Nav links sit inside a flex row — tighter offset looks better */
+.nav-links a:focus-visible {
+  outline-offset: 5px;
+}
+
+/* Terminal input should not get the ring — it has its own caret */
+.term-input:focus-visible {
+  outline: none;
+}
+
+/* ── Layout ───────────────────────────────────────────── */
+.wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ── Nav ──────────────────────────────────────────────── */
+.nav {
+  border-bottom: 1px solid var(--hairline);
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.nav-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 13px;
+  flex-wrap: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+.nav-links a {
+  border: none;
+  color: var(--ink-mute);
+  padding: 0;
+  white-space: nowrap;
+  position: relative;
+}
+
+.nav-links a:hover {
+  color: var(--ink);
+  border: none;
+}
+
+.nav-links a.active {
+  color: var(--ink);
+}
+
+.nav-links a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 1px;
+  background: var(--coral);
+}
+
+.nav-term {
+  background: transparent;
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+  padding: 0.3rem 0.65rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.nav-term:hover {
+  border-color: var(--mint);
+  color: var(--mint);
+}
+
+.nav-term .prompt {
+  color: var(--mint);
+}
+
+/* ── Language toggle ──────────────────────────────────── */
+.nav-lang {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+}
+
+.nav-lang::before {
+  content: "·";
+  margin-right: 0.1rem;
+  pointer-events: none;
+}
+
+.nav-lang button {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--ink-mute);
+  cursor: pointer;
+  transition: color 0.15s;
+  letter-spacing: 0.04em;
+}
+
+.nav-lang button:hover {
+  color: var(--ink);
+}
+
+.nav-lang button.lang-active {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.nav-lang-sep {
+  color: var(--ink-mute);
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* ── Section heads ────────────────────────────────────── */
+.h1 {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--ink-mute);
+  margin: 0 0 2rem;
+  font-weight: 400;
+}
+
+.h1::before {
+  content: "~/";
+  color: var(--coral);
+}
+
+h2.sec {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--ink-mute);
+  margin: 3.5rem 0 1.25rem;
+  font-weight: 400;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--hairline);
+}
+
+h2.sec::before {
+  content: "## ";
+  color: var(--coral);
+}
+
+.lead {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink);
+  margin: 0 0 1rem;
+  max-width: 60ch;
+}
+
+.lead.soft {
+  color: var(--ink-soft);
+}
+
+/* ── Lists ────────────────────────────────────────────── */
+ul.term {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+ul.term > li {
+  padding-left: 1.5rem;
+  position: relative;
+  margin-bottom: 0.6rem;
+  color: var(--ink-soft);
+}
+
+ul.term > li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: var(--mint);
+  font-family: "JetBrains Mono", monospace;
+}
+
+/* ── Chips ────────────────────────────────────────────── */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.chip {
+  display: inline-block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+  color: var(--ink-soft);
+  background: var(--card-bg);
+}
+
+/* ── Key / value grid ─────────────────────────────────── */
+.kv {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 0.5rem 1.25rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+}
+
+.kv dt {
+  color: var(--ink-mute);
+}
+
+.kv dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+/* ── Experience / project block ───────────────────────── */
+.block {
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.block:first-of-type {
+  border-top: none;
+  padding-top: 0.5rem;
+}
+
+.block-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.25rem;
+}
+
+.block-title {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.block-when {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+}
+
+.block-sub {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--coral);
+  margin-bottom: 0.85rem;
+}
+
+/* ── Project status badge ─────────────────────────────── */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42em;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  padding: 0.1rem 0.5rem 0.1rem 0.45rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  vertical-align: middle;
+  margin-left: 0.65rem;
+  white-space: nowrap;
+  opacity: 0.92;
+}
+
+.status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+.status.completed {
+  color: var(--mint);
+}
+
+.status.in-progress {
+  color: var(--coral);
+}
+
+.status.planned {
+  color: var(--ink-mute);
+}
+
+/* ── Repo link ────────────────────────────────────────── */
+a.repo-link {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--hairline);
+}
+
+a.repo-link:hover {
+  color: var(--mint);
+  border-bottom-color: var(--mint);
+}
+
+/* ── Project list ─────────────────────────────────────── */
+.plist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.plist > li {
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.plist > li:first-child {
+  border-top: none;
+}
+
+/* ── Footer ───────────────────────────────────────────── */
+footer {
+  border-top: 1px solid var(--hairline);
+  margin-top: 4rem;
+  padding: 1.5rem 0 2rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+}
+
+footer a {
+  color: var(--ink-soft);
+  border-bottom: none;
+}
+
+footer a:hover {
+  color: var(--mint);
+}
+
+footer .fline {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+footer .fline > span {
+  white-space: nowrap;
+}
+
+/* ── Page wrapper ─────────────────────────────────────── */
+.page {
+  padding: 3rem 0;
+}
+
+/* ── Home hero ────────────────────────────────────────── */
+.hero {
+  display: flex;
+  gap: 2.25rem;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+}
+
+.hero-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.hero-copy .lead:last-child {
+  margin-bottom: 0;
+}
+
+.hero-photo {
+  flex: 0 0 220px;
+  margin: 0;
+}
+
+.hero-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--hairline);
+  border-radius: 5px;
+  filter: saturate(0.82) contrast(1.02);
+  transition: filter 0.45s ease;
+}
+
+.hero-photo img:hover {
+  filter: none;
+}
+
+.hero-photo figcaption {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--ink-mute);
+  margin-top: 0.55rem;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 620px) {
+  .hero {
+    flex-direction: column-reverse;
+    align-items: center;
+  }
+
+  .hero-photo {
+    flex: none;
+    width: 210px;
+  }
+
+  .hero-copy {
+    width: 100%;
+  }
+}
+
+/* ── Nav link button (in-text navigation) ─────────────── */
+button.navlink {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--ink-soft);
+  cursor: pointer;
+  border-bottom: 1px solid var(--ink-mute);
+  transition: color 0.15s, border-color 0.15s;
+  text-align: left;
+}
+
+button.navlink:hover {
+  color: var(--coral);
+  border-bottom-color: var(--coral);
+}
+
+/* ── Terminal overlay ─────────────────────────────────── */
+.term-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #0a1018;
+  color: #c8ffb8;
+  font-family: "JetBrains Mono", monospace;
+  display: none;
+  flex-direction: column;
+  padding: 1.25rem 1.5rem;
+}
+
+.term-overlay.on {
+  display: flex;
+}
+
+.term-input {
+  caret-color: var(--electric);
+}
+
+.blink {
+  animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  to {
+    opacity: 0;
+  }
+}
+
+.scroll-hide::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blink {
+    animation: none;
+  }
+
+  .hero-photo img {
+    transition: none;
+  }
+
+  a,
+  button.navlink,
+  .nav-term {
+    transition: none;
+  }
+}
+
+/* ── Small screens ────────────────────────────────────── */
+@media (max-width: 560px) {
+  .nav-inner {
+    font-size: 12px;
+    padding: 0.85rem 1rem;
+    gap: 0.85rem;
+  }
+
+  .nav-links {
+    gap: 0.85rem;
+  }
+
+  .kv {
+    grid-template-columns: 110px 1fr;
+    font-size: 12px;
+  }
+
+  .wrap {
+    padding: 0 1rem;
+  }
+
+  .nav-term {
+    padding: 0.25rem 0.55rem;
+  }
+}

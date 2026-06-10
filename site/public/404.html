@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Moizés Almeida</title>
+    <script>
+      // GitHub Pages SPA fallback (rafgraph/spa-github-pages technique).
+      // Encodes the full path into the query string so the main index.html
+      // can decode it and push the correct URL into history before React boots.
+      var l = window.location;
+      l.replace(
+        l.protocol + "//" + l.hostname + (l.port ? ":" + l.port : "") +
+        l.pathname.split("/").slice(0, 1).join("/") +
+        "/?p=" + encodeURIComponent(l.pathname + l.search) +
+        (l.hash || "")
+      );
+    </script>
+  </head>
+  <body></body>
+</html>

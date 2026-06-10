@@ -1,0 +1,15 @@
+# OS
+.DS_Store
+
+# Dependencies / build (also covered by site/.gitignore)
+node_modules
+dist
+dist-ssr
+*.local
+
+# Vercel
+.vercel
+
+# Logs
+*.log
+npm-debug.log*

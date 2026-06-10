@@ -1,0 +1,249 @@
+// Resume + LinkedIn content — single source of truth.
+const DATA = {
+  name: "Moizes Almeida",
+  fullName: "Moizés Henriques da Silva Almeida",
+  tagline: "Interdisciplinary engineer building at the seams of tech, design, and the natural world.",
+  location: "Somerville, MA",
+  origin: "Alexandria/RN, Brazil",
+  email: "moizes.almeida@tufts.edu",
+  emailAlt: "moizes.henriques@gmail.com",
+  phone: "(781) 921-8892",
+  github: "moizeshenriques",
+  linkedin: "moizeshenriques",
+
+  now: [
+    { kind: "studying", text: "CS Graduate @ Tufts." },
+    { kind: "teaching", text: "Scheduling TF for the 150-person systems-programming course." },
+    { kind: "reading", text: "Papers on memory-efficient RPC; also a tomato-growing manual." },
+  ],
+
+  // ── Experience grouped by track ─────────────────────────
+  engineering: [
+    {
+      role: "Software Engineering Intern",
+      org: "Freepoint Commodities",
+      where: "Stamford, CT",
+      when: "Jun – Aug 2025",
+      bullets: [
+        "Rebuilt the core UI of a legacy C# commodity-trading platform in Angular + TypeScript + SCSS, unblocking new feature work.",
+        "Refactored high-volume SQL stored procedures, cutting bank-report query time from 4 minutes to 15 seconds.",
+        "Shipped advanced AG Grid features — multi-column filters, account toggling, dynamic exports, custom cell renderers — that traders use daily.",
+        "Wove role-based permissions through frontend and ASP.NET Core backend, tightening security and access control for sensitive financial data.",
+      ],
+      stack: ["Angular", "TypeScript", "C#", "ASP.NET Core", "SQL", "SCSS"],
+    },
+    {
+      role: "Software Development Intern",
+      org: "MassEnergize",
+      where: "Remote — Massachusetts",
+      when: "May – Aug 2024",
+      bullets: [
+        "Built features for a React Native sustainability app used by 25+ communities; retention +15%.",
+        "Drove crash rates down 30% through reviews, debugging, and cross-platform beta testing.",
+        "Coordinated specs, bug priorities, and CI/CD release flows — deployment cycles 25% faster.",
+      ],
+      stack: ["React Native", "JavaScript", "Git", "CI/CD"],
+    },
+    {
+      role: "Development Analyst",
+      org: "BRASA — Brazilian Student Association",
+      where: "Remote",
+      when: "Jul – Oct 2022",
+      bullets: [
+        "Built front-end tooling with a team of five for the platform powering BRASA's annual conference — the largest Brazilian-students event in the world.",
+      ],
+      stack: ["React", "JavaScript", "CSS"],
+    },
+  ],
+
+  teaching: [
+    {
+      role: "Teaching Fellow — Machine Structure & Assembly Language",
+      org: "Tufts CS",
+      when: "Aug 2025 – Present",
+      note: "Scheduling TF: coordinate 30+ TAs for a 150-student systems course; mentor on C, x86-64, GDB/Valgrind; write test suites and refine assignment specs.",
+    },
+    {
+      role: "Teaching Assistant — Machine Structure & Assembly",
+      org: "Tufts CS",
+      when: "Aug 2024 – Jul 2025",
+      note: "Code reviews for 150+ students; co-developed assignments and assessments with the course instructor and TA team.",
+    },
+    {
+      role: "Teaching Assistant — Introduction to Computer Science",
+      org: "Tufts CS",
+      when: "Aug 2023 – May 2024",
+      note: "Code reviews for 300+ intro students; collaborated on course content, assignments, and assessments.",
+    },
+    {
+      role: "Tutor — Portuguese, Calculus I, Intro CS",
+      org: "Tufts StAAR Center",
+      when: "Aug 2023 – Jul 2025",
+      note: "Two years of 1:1 tutoring through the Student Accessibility and Academic Resources Center.",
+    },
+  ],
+
+  community: [
+    {
+      role: "Vice-President",
+      org: "BRASA at Tufts",
+      when: "May 2023 – May 2025",
+      note: "Led cultural programming and community engagement for the Brazilian Student Association — 10+ events a year, ~35% membership growth, ongoing partnership with the Dept. of Romance Languages.",
+    },
+    {
+      role: "Undergraduate International Peer Advisor",
+      org: "Tufts International Center",
+      when: "May 2023 – May 2024",
+      note: "Biweekly support meetings for 70+ international students; designed onboarding materials with a 7-person team.",
+    },
+    {
+      role: "Mentor — BRASA Pre-Foundations",
+      org: "BRASA",
+      when: "May 2023 – Jan 2024",
+      note: "Mentored Brazilian high-schoolers through the US college application process.",
+    },
+  ],
+
+  // ── Projects ────────────────────────────────────────────
+  projects: [
+    {
+      n: "01",
+      title: "filecopy",
+      status: "completed",
+      repo: "",
+      kicker: "Networking — Custom Protocol",
+      stack: ["C++", "Sockets", "Linux"],
+      blurb:
+        "A client–server directory transfer system built from scratch on top of UDP, with a packet-based protocol I designed myself for handling loss and recovery on hostile networks.",
+      detail:
+        "I wrote a sliding-window protocol that maintains 95% bandwidth utilization on high-latency links, with full error recovery on packet loss and connection failures. The protocol's framing, retransmit logic, and end-of-transfer handshake are all custom — no external networking libraries beyond raw sockets.",
+      metric: "",
+      year: "2025",
+    },
+    {
+      n: "02",
+      title: "RPC Framework",
+      status: "completed",
+      repo: "",
+      kicker: "Compilers — IDL → C++",
+      stack: ["Python", "C++", "Compiler Design"],
+      blurb:
+        "An RPC infrastructure that turns a custom Interface Definition Language into auto-generated C++ proxy and stub code, so writing distributed apps feels like writing local calls.",
+      detail:
+        "I built the IDL parser and the code generator that emits type-safe marshalling and unmarshalling for complex nested data structures. Internal teams reported it cut their distributed-app prototyping time by roughly 40%.",
+      metric: "",
+      year: "2025",
+    },
+    {
+      n: "03",
+      title: "Universal Machine",
+      status: "completed",
+      repo: "",
+      kicker: "Architecture — 32-bit VM",
+      stack: ["C", "x86-64", "qcachegrind"],
+      blurb:
+        "A Turing-complete 32-bit virtual machine in C — segmented memory, register-based execution, 14-instruction ISA — optimized by reading the assembly it compiles to.",
+      detail:
+        "I profiled with qcachegrind, analyzed the generated x86-64, and reshaped memory access patterns to reuse cached segments and minimize expensive operations. Verified the gains by running 1,000,000,000+ instruction binaries. Also implemented an HP15-C calculator emulator on top to demonstrate platform versatility.",
+      metric: "",
+      year: "2024",
+    },
+    {
+      n: "04",
+      title: "PPMDiff",
+      status: "completed",
+      repo: "",
+      kicker: "Tools — Image diff",
+      stack: ["C", "Unix", "Image Processing"],
+      blurb:
+        "A diff-style Unix tool for PPM images that computes pixel-level deltas for compression testing — designed to be fast on large bitmap files.",
+      detail:
+        "Implemented efficient comparison algorithms and a clean report format that mimics the feel of git diff. Used as part of a compression test pipeline.",
+      metric: "",
+      year: "2023",
+    },
+  ],
+
+  skills: {
+    "Languages": ["C", "C++", "C#", "Java", "Python", "JavaScript", "TypeScript"],
+    "Frameworks & Tools": ["React", "React Native", "Angular", "Node.js", "ASP.NET Core", "Git"],
+    "Data & Markup": ["SQL", "MongoDB", "HTML / CSS", "LaTeX"],
+  },
+
+  spokenLanguages: [
+    { name: "Portuguese", level: "Native" },
+    { name: "English",    level: "Full professional" },
+    { name: "Spanish",    level: "Limited working" },
+    { name: "Italian",    level: "Elementary" },
+  ],
+
+  awards: [
+    {
+      title: "James Schmolze Award for Excellence in Computer Science",
+      org: "Tufts University",
+      year: "2026",
+      body: "Selected by CS faculty for demonstrating excellence in computer science and enriching the Tufts CS community.",
+    },
+    {
+      title: "Garcia Family Foundation Scholar",
+      org: "Tufts University",
+      year: "2022 – 2026",
+      body: "Multi-year scholarship recognizing academic promise and contribution to the Tufts community.",
+    },
+    {
+      title: "Opportunity Funds Awardee",
+      org: "Institute of International Education / U.S. Department of State",
+      year: "2021 – 2022",
+      body: "Funding granted to high-promise students from underrepresented backgrounds pursuing study in the United States.",
+    },
+    {
+      title: "ACE++ Scholar",
+      org: "Tufts University",
+      year: "2023",
+      body: "Selected as one of 15 students for an accelerated CS summer program focused on systems programming and collaborative projects.",
+    },
+    {
+      title: "FAPERN Scholar",
+      org: "Fundação de Apoio à Pesquisa do Rio Grande do Norte",
+      year: "2019 – 2021",
+      body: "State research foundation award supporting undergraduate research in Rio Grande do Norte, Brazil.",
+    },
+  ],
+
+  coursework: [
+    "Distributed Systems",
+    "Web Programming",
+    "Algorithms",
+    "Data Structures",
+    "Machine Structure & Assembly Programming",
+    "Computer Interface Design",
+    "Programming Languages",
+    "GUI Object-Oriented Programming",
+  ],
+
+  education: [
+    {
+      school: "Tufts University, School of Engineering",
+      where: "Medford, MA",
+      degree: "B.S. Computer Science",
+      when: "Aug 2022 – May 2026",
+      detail: "GPA 3.65 · Dean's List, all semesters.",
+    },
+    {
+      school: "IFRN — Instituto Federal do Rio Grande do Norte",
+      where: "Pau dos Ferros, Brazil",
+      degree: "Technician in Computer Science (integrated with secondary)",
+      when: "Feb 2018 – Jan 2022",
+      detail: "Four-year integrated CS technical program; recipient of the FAPERN research scholarship.",
+    },
+    {
+      school: "LALA — Latin American Leadership Academy",
+      where: "Virtual",
+      degree: "VCamp 7 — Leadership & Innovation",
+      when: "Jul – Aug 2021",
+      detail: "Selective virtual bootcamp for emerging Latin American student leaders.",
+    },
+  ],
+};
+
+window.DATA = DATA;

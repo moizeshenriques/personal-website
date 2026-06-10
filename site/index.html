@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Moizés Almeida — Computer Scientist</title>
+    <meta
+      name="description"
+      content="Moizés Almeida — CS graduate at Tufts. Systems programmer, teaching fellow, and interdisciplinary engineer interested in protocols, compilers, virtual machines, and the interface between people and software."
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Moizés Almeida — Computer Scientist" />
+    <meta
+      property="og:description"
+      content="CS graduate at Tufts. Systems programmer, teaching fellow, and interdisciplinary engineer."
+    />
+    <meta property="og:image" content="/assets/portrait.jpg" />
+
+    <!-- Twitter / X card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Moizés Almeida — Computer Scientist" />
+    <meta
+      name="twitter:description"
+      content="CS graduate at Tufts. Systems programmer, teaching fellow, and interdisciplinary engineer."
+    />
+    <meta name="twitter:image" content="/assets/portrait.jpg" />
+
+    <!-- Browser chrome -->
+    <meta name="theme-color" content="#0c1a2e" />
+
+    <!-- GitHub Pages SPA: restore path encoded by 404.html before React boots -->
+    <script>
+      (function () {
+        var p = window.location.search.match(/[?&]p=([^&]*)/);
+        if (p) {
+          var decoded = decodeURIComponent(p[1]);
+          window.history.replaceState(null, "", decoded);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
