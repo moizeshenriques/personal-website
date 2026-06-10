@@ -35,6 +35,7 @@ export type Project = {
   title: string;
   status: ProjectStatus;
   repo: string;
+  live?: string;
   kicker: string;
   stack: string[];
   blurb: string;
@@ -220,6 +221,7 @@ const data: SiteData = {
       title: "Personal Website",
       status: "completed",
       repo: "https://github.com/moizeshenriques/personal-website",
+      live: "https://moizeshenriques.vercel.app",
       kicker: "Design — Portfolio",
       stack: ["React", "TypeScript", "Vite", "i18n"],
       blurb:
