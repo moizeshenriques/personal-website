@@ -61,7 +61,7 @@ export default function ProjectsPage() {
               ))}
             </div>
 
-            {((p.status === "completed" && p.repo) || p.live) && (
+            {(p.repo || p.live) && (
               <div
                 style={{
                   marginTop: "0.85rem",
@@ -80,7 +80,7 @@ export default function ProjectsPage() {
                     ↗ {p.live.replace(/^https?:\/\//, "")}
                   </a>
                 )}
-                {p.status === "completed" && p.repo && (
+                {p.repo && (
                   <a
                     className="repo-link"
                     href={p.repo}

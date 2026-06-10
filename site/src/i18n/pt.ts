@@ -116,8 +116,9 @@ const ptData: SiteData = {
     {
       n: "01",
       title: "Atlas",
-      status: "completed",
+      status: "in-progress",
       repo: "https://github.com/moizeshenriques/atlas-pwa",
+      live: "https://atlas-trips.vercel.app",
       kicker: "Produto — PWA de Viagens",
       stack: ["Next.js", "TypeScript", "Tailwind", "Supabase", "Anthropic API"],
       blurb:
@@ -130,7 +131,7 @@ const ptData: SiteData = {
     {
       n: "02",
       title: "Site Pessoal",
-      status: "completed",
+      status: "in-progress",
       repo: "https://github.com/moizeshenriques/personal-website",
       live: "https://moizeshenriques.vercel.app",
       kicker: "Design — Portfólio",
