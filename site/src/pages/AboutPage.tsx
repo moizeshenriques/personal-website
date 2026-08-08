@@ -1,5 +1,6 @@
 import { useLang } from "../context/LanguageContext";
 import Footer from "../components/Footer";
+import Reveal from "../components/Reveal";
 
 export default function AboutPage() {
   const { data, ui } = useLang();
@@ -10,9 +11,11 @@ export default function AboutPage() {
       <h1 className="h1">{ui.nav.about}</h1>
 
       {/* ── Education ────────────────────────────────────── */}
-      <h2 className="sec">{s.education}</h2>
+      <Reveal as="h2" className="sec">
+        {s.education}
+      </Reveal>
       {data.education.map((e, i) => (
-        <div className="block" key={i}>
+        <Reveal as="div" className="block" key={i} delay={i * 70}>
           <div className="block-head">
             <span className="block-title">{e.school}</span>
             <span className="block-when">{e.when}</span>
@@ -21,10 +24,10 @@ export default function AboutPage() {
             {e.degree} · {e.where}
           </div>
           <p style={{ margin: 0, color: "var(--ink-soft)" }}>{e.detail}</p>
-        </div>
+        </Reveal>
       ))}
 
-      <div style={{ marginTop: "1.5rem" }}>
+      <Reveal style={{ marginTop: "1.5rem" }}>
         <div
           className="mono"
           style={{ fontSize: 12, color: "var(--ink-mute)", marginBottom: 8 }}
@@ -38,12 +41,14 @@ export default function AboutPage() {
             </span>
           ))}
         </div>
-      </div>
+      </Reveal>
 
       {/* ── Engineering experience ───────────────────────── */}
-      <h2 className="sec">{s.engineeringExp}</h2>
+      <Reveal as="h2" className="sec">
+        {s.engineeringExp}
+      </Reveal>
       {data.engineering.map((e, i) => (
-        <div className="block" key={i}>
+        <Reveal as="div" className="block" key={i} delay={i * 70}>
           <div className="block-head">
             <span className="block-title">{e.org}</span>
             <span className="block-when">{e.when}</span>
@@ -63,44 +68,50 @@ export default function AboutPage() {
               </span>
             ))}
           </div>
-        </div>
+        </Reveal>
       ))}
 
       {/* ── Teaching experience ──────────────────────────── */}
-      <h2 className="sec">{s.teachingExp}</h2>
+      <Reveal as="h2" className="sec">
+        {s.teachingExp}
+      </Reveal>
       {data.teaching.map((e, i) => (
-        <div className="block" key={i}>
+        <Reveal as="div" className="block" key={i} delay={i * 70}>
           <div className="block-head">
             <span className="block-title">{e.role}</span>
             <span className="block-when">{e.when}</span>
           </div>
           <div className="block-sub">{e.org}</div>
           <p style={{ margin: 0, color: "var(--ink-soft)" }}>{e.note}</p>
-        </div>
+        </Reveal>
       ))}
 
       {/* ── Skills ──────────────────────────────────────── */}
-      <h2 className="sec">{s.skills}</h2>
-      <dl className="kv">
+      <Reveal as="h2" className="sec">
+        {s.skills}
+      </Reveal>
+      <Reveal as="dl" className="kv">
         {Object.entries(data.skills).map(([category, items]) => (
           <div key={category} style={{ display: "contents" }}>
             <dt>{category.toLowerCase()}</dt>
             <dd>{items.join(", ")}</dd>
           </div>
         ))}
-      </dl>
+      </Reveal>
 
       {/* ── Honors & awards ─────────────────────────────── */}
-      <h2 className="sec">{s.honors}</h2>
+      <Reveal as="h2" className="sec">
+        {s.honors}
+      </Reveal>
       {data.awards.map((a, i) => (
-        <div className="block" key={i}>
+        <Reveal as="div" className="block" key={i} delay={i * 70}>
           <div className="block-head">
             <span className="block-title">{a.title}</span>
             <span className="block-when">{a.year}</span>
           </div>
           <div className="block-sub">{a.org}</div>
           <p style={{ margin: 0, color: "var(--ink-soft)" }}>{a.body}</p>
-        </div>
+        </Reveal>
       ))}
 
       <Footer />
