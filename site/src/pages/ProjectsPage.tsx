@@ -1,5 +1,6 @@
 import { useLang } from "../context/LanguageContext";
 import Footer from "../components/Footer";
+import Reveal from "../components/Reveal";
 
 export default function ProjectsPage() {
   const { data, ui } = useLang();
@@ -8,11 +9,13 @@ export default function ProjectsPage() {
     <div className="page wrap">
       <h1 className="h1">{ui.nav.projects}</h1>
 
-      <p className="lead soft">{ui.projects.intro}</p>
+      <Reveal as="p" className="lead soft">
+        {ui.projects.intro}
+      </Reveal>
 
       <ul className="plist" style={{ marginTop: "2rem" }}>
-        {data.projects.map((p) => (
-          <li key={p.n}>
+        {data.projects.map((p, i) => (
+          <Reveal as="li" key={p.n} delay={Math.min(i, 4) * 70}>
             <div className="block-head">
               <span className="block-title">
                 <span
@@ -92,7 +95,7 @@ export default function ProjectsPage() {
                 )}
               </div>
             )}
-          </li>
+          </Reveal>
         ))}
       </ul>
 

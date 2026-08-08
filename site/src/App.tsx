@@ -4,6 +4,8 @@ import { LanguageProvider } from "./context/LanguageContext";
 import Nav from "./components/Nav";
 import ScrollToTop from "./components/ScrollToTop";
 import TerminalOverlay from "./components/TerminalOverlay";
+import MatrixRain from "./components/MatrixRain";
+import CursorGlow from "./components/CursorGlow";
 import HomePage from "./pages/HomePage";
 import AboutPage from "./pages/AboutPage";
 import ProjectsPage from "./pages/ProjectsPage";
@@ -34,6 +36,9 @@ export default function App() {
   return (
     <LanguageProvider>
       <ScrollToTop />
+      {/* Digital rain sits behind every page except while the terminal is open */}
+      {!termOpen && <MatrixRain />}
+      <CursorGlow />
       <Nav onOpenTerminal={() => setTermOpen(true)} />
 
       <main>
