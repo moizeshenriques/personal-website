@@ -1,12 +1,15 @@
+"use client";
+
 import {
   useState,
   useEffect,
   useRef,
   useCallback,
   type KeyboardEvent,
+  type CSSProperties,
 } from "react";
-import { useNavigate } from "react-router-dom";
-import { useLang } from "../context/LanguageContext";
+import { useRouter } from "next/navigation";
+import { useLang } from "@/context/LanguageContext";
 
 // ── Types ──────────────────────────────────────────────────────────────────
 
@@ -18,7 +21,6 @@ type Line = {
 };
 
 type Props = {
-  open: boolean;
   onClose: () => void;
 };
 
@@ -65,12 +67,20 @@ const FORTUNES = [
 ];
 
 function makeWelcome(location: string): Line {
+  const rows = [
+    "  moizes.almeida — portfolio terminal",
+    `  v2.0.0 · ${location}`,
+  ];
+  // Size the box to its content so the border always lines up
+  const w = Math.max(...rows.map((r) => r.length)) + 8;
+  const boxed = [
+    `┌${"─".repeat(w)}┐`,
+    ...rows.map((r) => `│${r.padEnd(w)}│`),
+    `└${"─".repeat(w)}┘`,
+  ].join("\n");
   return {
     kind: "block",
-    text: `┌─────────────────────────────────────────────────────────────┐
-│  moizes.almeida — portfolio terminal                        │
-│  v1.0.0 · ${location.padEnd(38)}│
-└─────────────────────────────────────────────────────────────┘
+    text: `${boxed}
 type 'help' for commands, or 'cd projects' to jump straight in.
 press 'esc' or '~' to close.`,
   };
@@ -79,12 +89,12 @@ press 'esc' or '~' to close.`,
 // ── Line renderer ──────────────────────────────────────────────────────────
 
 function OutputLine({ line }: { line: Line }) {
-  const base: React.CSSProperties = { whiteSpace: "pre-wrap", margin: "2px 0" };
+  const base: CSSProperties = { whiteSpace: "pre-wrap", margin: "2px 0" };
 
   if (line.kind === "input") {
     return (
       <div style={{ margin: "6px 0" }}>
-        <span style={{ color: "var(--electric)" }}>moizes@portfolio:~$</span>{" "}
+        <span className="text-electric">moizes@portfolio:~$</span>{" "}
         <span>{line.text}</span>
       </div>
     );
@@ -93,7 +103,11 @@ function OutputLine({ line }: { line: Line }) {
     return <div style={{ ...base, color: "#ffb3a8" }}>{line.text}</div>;
   }
   if (line.kind === "ok") {
-    return <div style={{ ...base, color: "var(--electric)" }}>{line.text}</div>;
+    return (
+      <div style={base} className="text-electric">
+        {line.text}
+      </div>
+    );
   }
   // block
   return <div style={{ ...base, color: "#d4f5c8" }}>{line.text}</div>;
@@ -101,10 +115,12 @@ function OutputLine({ line }: { line: Line }) {
 
 // ── Main component ─────────────────────────────────────────────────────────
 
-export default function TerminalOverlay({ open, onClose }: Props) {
-  const navigate = useNavigate();
+export default function TerminalOverlay({ onClose }: Props) {
+  const router = useRouter();
   const { data } = useLang();
-  const [history, setHistory] = useState<Line[]>(() => [makeWelcome(data.location)]);
+  const [history, setHistory] = useState<Line[]>(() => [
+    makeWelcome(data.location),
+  ]);
   const [input, setInput] = useState("");
   const [cmdHistory, setCmdHistory] = useState<string[]>([]);
   const [histIdx, setHistIdx] = useState(-1);
@@ -112,16 +128,15 @@ export default function TerminalOverlay({ open, onClose }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  // Lock / unlock body scroll and focus input
+  // Lock body scroll and focus input while mounted
   useEffect(() => {
-    if (open) {
-      document.body.classList.add("terminal-on");
-      setTimeout(() => inputRef.current?.focus(), 50);
-    } else {
+    document.body.classList.add("terminal-on");
+    const t = setTimeout(() => inputRef.current?.focus(), 50);
+    return () => {
+      clearTimeout(t);
       document.body.classList.remove("terminal-on");
-    }
-    return () => document.body.classList.remove("terminal-on");
-  }, [open]);
+    };
+  }, []);
 
   // Auto-scroll to bottom on new output
   useEffect(() => {
@@ -173,10 +188,16 @@ export default function TerminalOverlay({ open, onClose }: Props) {
           };
           if (clean === "..") {
             append({ kind: "ok", text: "→ /" });
-            setTimeout(() => { navigate("/"); onClose(); }, 350);
+            setTimeout(() => {
+              router.push("/");
+              onClose();
+            }, 350);
           } else if (pages[clean]) {
             append({ kind: "ok", text: `→ navigating to /${clean}` });
-            setTimeout(() => { navigate(pages[clean]); onClose(); }, 350);
+            setTimeout(() => {
+              router.push(pages[clean]);
+              onClose();
+            }, 350);
           } else {
             append({ kind: "err", text: `cd: no such page: ${target}` });
           }
@@ -293,7 +314,7 @@ export default function TerminalOverlay({ open, onClose }: Props) {
           });
       }
     },
-    [append, navigate, onClose]
+    [append, router, onClose, data]
   );
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -326,43 +347,24 @@ export default function TerminalOverlay({ open, onClose }: Props) {
     }
   };
 
-  if (!open) return null;
-
   return (
     <div
-      className="term-overlay on"
+      className="term-overlay"
       role="dialog"
       aria-modal="true"
       aria-label="Terminal overlay"
     >
       {/* Header bar */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          paddingBottom: 12,
-          borderBottom: "1px solid rgba(200,255,184,0.2)",
-          marginBottom: 14,
-          fontSize: 12,
-        }}
-      >
-        <span style={{ color: "var(--electric)" }} aria-hidden="true">
+      <div className="mb-3.5 flex items-center justify-between border-b border-[rgba(200,255,184,0.2)] pb-3 text-xs">
+        <span className="text-electric" aria-hidden="true">
           moizes@portfolio:~$
         </span>
-        <span style={{ color: "rgba(200,255,184,0.6)" }}>
+        <span className="text-[rgba(200,255,184,0.6)]">
           terminal ·{" "}
           <button
             onClick={onClose}
-            style={{
-              background: "none",
-              border: "none",
-              color: "inherit",
-              font: "inherit",
-              cursor: "pointer",
-              textDecoration: "underline",
-              padding: 0,
-            }}
+            className="cursor-pointer underline"
+            style={{ color: "inherit", font: "inherit" }}
           >
             esc to close
           </button>
@@ -372,16 +374,9 @@ export default function TerminalOverlay({ open, onClose }: Props) {
       {/* Output history — aria-live so screen readers announce new output */}
       <div
         ref={scrollRef}
-        className="scroll-hide"
+        className="scroll-hide flex-1 overflow-y-auto pr-2 text-sm leading-relaxed"
         aria-live="polite"
         aria-label="Terminal output"
-        style={{
-          flex: 1,
-          overflowY: "auto",
-          fontSize: 14,
-          lineHeight: 1.55,
-          paddingRight: 8,
-        }}
       >
         {history.map((line, i) => (
           <OutputLine key={i} line={line} />
@@ -389,22 +384,8 @@ export default function TerminalOverlay({ open, onClose }: Props) {
       </div>
 
       {/* Input row */}
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: 8,
-          paddingTop: 12,
-          borderTop: "1px solid rgba(200,255,184,0.2)",
-          marginTop: 8,
-          fontSize: 14,
-        }}
-      >
-        <label
-          htmlFor="term-input"
-          style={{ color: "var(--electric)" }}
-          aria-hidden="true"
-        >
+      <div className="mt-2 flex items-center gap-2 border-t border-[rgba(200,255,184,0.2)] pt-3 text-sm">
+        <label htmlFor="term-input" className="text-electric" aria-hidden="true">
           moizes@portfolio:~$
         </label>
         <input
@@ -413,22 +394,13 @@ export default function TerminalOverlay({ open, onClose }: Props) {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={onKeyDown}
-          className="term-input mono"
+          className="term-input flex-1 border-none bg-transparent font-mono text-sm text-[#c8ffb8] outline-none"
           aria-label="Terminal command input"
           spellCheck={false}
           autoCorrect="off"
           autoCapitalize="off"
-          style={{
-            flex: 1,
-            background: "transparent",
-            border: "none",
-            outline: "none",
-            color: "#c8ffb8",
-            fontFamily: "JetBrains Mono, monospace",
-            fontSize: 14,
-          }}
         />
-        <span className="blink" style={{ color: "var(--electric)" }} aria-hidden="true">
+        <span className="blink text-electric" aria-hidden="true">
           ▊
         </span>
       </div>
