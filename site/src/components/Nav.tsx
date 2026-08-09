@@ -15,7 +15,7 @@ export default function Nav({ onOpenTerminal }: NavProps) {
 
   const links = [
     { to: "/", label: ui.nav.home },
-    { to: "/about", label: ui.nav.about },
+    { to: "/experience", label: ui.nav.experience },
     { to: "/projects", label: ui.nav.projects },
   ];
 

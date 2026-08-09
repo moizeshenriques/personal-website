@@ -5,27 +5,24 @@ export type NowItem = {
   text: string;
 };
 
-export type EngineeringEntry = {
+/**
+ * A single work/experience entry. Engineering-style roles carry `bullets`,
+ * `stack`, and `where`; teaching/community-style roles carry a `note`. The
+ * renderer adapts to whichever fields are present.
+ */
+export type ExperienceEntry = {
   role: string;
   org: string;
-  where: string;
+  where?: string;
   when: string;
-  bullets: string[];
-  stack: string[];
+  bullets?: string[];
+  note?: string;
+  stack?: string[];
 };
 
-export type TeachingEntry = {
-  role: string;
-  org: string;
-  when: string;
-  note: string;
-};
-
-export type CommunityEntry = {
-  role: string;
-  org: string;
-  when: string;
-  note: string;
+export type Experience = {
+  relevant: ExperienceEntry[];
+  other: ExperienceEntry[];
 };
 
 export type ProjectStatus = "completed" | "in-progress" | "planned";
@@ -78,9 +75,7 @@ export type SiteData = {
   github: string;
   linkedin: string;
   now: NowItem[];
-  engineering: EngineeringEntry[];
-  teaching: TeachingEntry[];
-  community: CommunityEntry[];
+  experience: Experience;
   projects: Project[];
   skills: Skills;
   spokenLanguages: SpokenLanguage[];
@@ -114,92 +109,89 @@ const data: SiteData = {
     },
   ],
 
-  engineering: [
-    {
-      role: "Software Engineering Intern",
-      org: "Freepoint Commodities",
-      where: "Stamford, CT",
-      when: "Jun – Aug 2025",
-      bullets: [
-        "Rebuilt the core UI of a legacy C# commodity-trading platform in Angular + TypeScript + SCSS, unblocking new feature work.",
-        "Refactored high-volume SQL stored procedures, cutting bank-report query time from 4 minutes to 15 seconds.",
-        "Shipped advanced AG Grid features — multi-column filters, account toggling, dynamic exports, custom cell renderers — that traders use daily.",
-        "Wove role-based permissions through frontend and ASP.NET Core backend, tightening security and access control for sensitive financial data.",
-      ],
-      stack: ["Angular", "TypeScript", "C#", "ASP.NET Core", "SQL", "SCSS"],
-    },
-    {
-      role: "Software Development Intern",
-      org: "MassEnergize",
-      where: "Remote — Massachusetts",
-      when: "May – Aug 2024",
-      bullets: [
-        "Built features for a React Native sustainability app used by 25+ communities; retention +15%.",
-        "Drove crash rates down 30% through reviews, debugging, and cross-platform beta testing.",
-        "Coordinated specs, bug priorities, and CI/CD release flows — deployment cycles 25% faster.",
-      ],
-      stack: ["React Native", "JavaScript", "Git", "CI/CD"],
-    },
-    {
-      role: "Development Analyst",
-      org: "BRASA — Brazilian Student Association",
-      where: "Remote",
-      when: "Jul – Oct 2022",
-      bullets: [
-        "Built front-end tooling with a team of five for the platform powering BRASA's annual conference — the largest Brazilian-students event in the world.",
-      ],
-      stack: ["React", "JavaScript", "CSS"],
-    },
-  ],
-
-  teaching: [
-    {
-      role: "Teaching Fellow — Machine Structure & Assembly Language",
-      org: "Tufts CS",
-      when: "Aug 2025 – Present",
-      note: "Scheduling TF: coordinate 30+ TAs for a 150-student systems course; mentor on C, x86-64, GDB/Valgrind; write test suites and refine assignment specs.",
-    },
-    {
-      role: "Teaching Assistant — Machine Structure & Assembly",
-      org: "Tufts CS",
-      when: "Aug 2024 – Jul 2025",
-      note: "Code reviews for 150+ students; co-developed assignments and assessments with the course instructor and TA team.",
-    },
-    {
-      role: "Teaching Assistant — Introduction to Computer Science",
-      org: "Tufts CS",
-      when: "Aug 2023 – May 2024",
-      note: "Code reviews for 300+ intro students; collaborated on course content, assignments, and assessments.",
-    },
-    {
-      role: "Tutor — Portuguese, Calculus I, Intro CS",
-      org: "Tufts StAAR Center",
-      when: "Aug 2023 – Jul 2025",
-      note: "Two years of 1:1 tutoring through the Student Accessibility and Academic Resources Center.",
-    },
-  ],
-
-  // Exists in data but intentionally not rendered — kept for optional future use
-  community: [
-    {
-      role: "Vice-President",
-      org: "BRASA at Tufts",
-      when: "May 2023 – May 2025",
-      note: "Led cultural programming and community engagement for the Brazilian Student Association — 10+ events a year, ~35% membership growth, ongoing partnership with the Dept. of Romance Languages.",
-    },
-    {
-      role: "Undergraduate International Peer Advisor",
-      org: "Tufts International Center",
-      when: "May 2023 – May 2024",
-      note: "Biweekly support meetings for 70+ international students; designed onboarding materials with a 7-person team.",
-    },
-    {
-      role: "Mentor — BRASA Pre-Foundations",
-      org: "BRASA",
-      when: "May 2023 – Jan 2024",
-      note: "Mentored Brazilian high-schoolers through the US college application process.",
-    },
-  ],
+  experience: {
+    relevant: [
+      {
+        role: "Software Engineering Intern",
+        org: "Freepoint Commodities",
+        where: "Stamford, CT",
+        when: "Jun – Aug 2025",
+        bullets: [
+          "Rebuilt the core UI of a legacy C# commodity-trading platform in Angular + TypeScript + SCSS, unblocking new feature work.",
+          "Refactored high-volume SQL stored procedures, cutting bank-report query time from 4 minutes to 15 seconds.",
+          "Shipped advanced AG Grid features — multi-column filters, account toggling, dynamic exports, custom cell renderers — that traders use daily.",
+          "Wove role-based permissions through frontend and ASP.NET Core backend, tightening security and access control for sensitive financial data.",
+        ],
+        stack: ["Angular", "TypeScript", "C#", "ASP.NET Core", "SQL", "SCSS"],
+      },
+      {
+        role: "Software Development Intern",
+        org: "MassEnergize",
+        where: "Remote — Massachusetts",
+        when: "May – Aug 2024",
+        bullets: [
+          "Built features for a React Native sustainability app used by 25+ communities; retention +15%.",
+          "Drove crash rates down 30% through reviews, debugging, and cross-platform beta testing.",
+          "Coordinated specs, bug priorities, and CI/CD release flows — deployment cycles 25% faster.",
+        ],
+        stack: ["React Native", "JavaScript", "Git", "CI/CD"],
+      },
+      {
+        role: "Teaching Fellow — Machine Structure & Assembly Language",
+        org: "Tufts CS",
+        when: "Aug 2025 – Present",
+        note: "Scheduling TF: coordinate 30+ TAs for a 150-student systems course; mentor on C, x86-64, GDB/Valgrind; write test suites and refine assignment specs.",
+      },
+      {
+        role: "Development Analyst",
+        org: "BRASA — Brazilian Student Association",
+        where: "Remote",
+        when: "Jul – Oct 2022",
+        bullets: [
+          "Built front-end tooling with a team of five for the platform powering BRASA's annual conference — the largest Brazilian-students event in the world.",
+        ],
+        stack: ["React", "JavaScript", "CSS"],
+      },
+    ],
+    other: [
+      {
+        role: "Teaching Assistant — Machine Structure & Assembly",
+        org: "Tufts CS",
+        when: "Aug 2024 – Jul 2025",
+        note: "Code reviews for 150+ students; co-developed assignments and assessments with the course instructor and TA team.",
+      },
+      {
+        role: "Teaching Assistant — Introduction to Computer Science",
+        org: "Tufts CS",
+        when: "Aug 2023 – May 2024",
+        note: "Code reviews for 300+ intro students; collaborated on course content, assignments, and assessments.",
+      },
+      {
+        role: "Tutor — Portuguese, Calculus I, Intro CS",
+        org: "Tufts StAAR Center",
+        when: "Aug 2023 – Jul 2025",
+        note: "Two years of 1:1 tutoring through the Student Accessibility and Academic Resources Center.",
+      },
+      {
+        role: "Vice-President",
+        org: "BRASA at Tufts",
+        when: "May 2023 – May 2025",
+        note: "Led cultural programming and community engagement for the Brazilian Student Association — 10+ events a year, ~35% membership growth, ongoing partnership with the Dept. of Romance Languages.",
+      },
+      {
+        role: "Undergraduate International Peer Advisor",
+        org: "Tufts International Center",
+        when: "May 2023 – May 2024",
+        note: "Biweekly support meetings for 70+ international students; designed onboarding materials with a 7-person team.",
+      },
+      {
+        role: "Mentor — BRASA Pre-Foundations",
+        org: "BRASA",
+        when: "May 2023 – Jan 2024",
+        note: "Mentored Brazilian high-schoolers through the US college application process.",
+      },
+    ],
+  },
 
   projects: [
     {

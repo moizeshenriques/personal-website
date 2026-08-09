@@ -26,91 +26,89 @@ const ptData: SiteData = {
     },
   ],
 
-  engineering: [
-    {
-      role: "Estagiário de Engenharia de Software",
-      org: "Freepoint Commodities",
-      where: "Stamford, CT",
-      when: "Jun – Ago 2025",
-      bullets: [
-        "Reconstruí a UI principal de uma plataforma legada de trading de commodities em C# com Angular + TypeScript + SCSS, desbloqueando o desenvolvimento de novos recursos.",
-        "Refatorei stored procedures SQL de alto volume, reduzindo o tempo de consulta de relatórios bancários de 4 minutos para 15 segundos.",
-        "Implementei recursos avançados no AG Grid — filtros multi-coluna, alternância de contas, exportações dinâmicas, renderizadores customizados — usados diariamente por traders.",
-        "Integrei permissões baseadas em papel de usuário no frontend e no backend ASP.NET Core, reforçando segurança e controle de acesso a dados financeiros sensíveis.",
-      ],
-      stack: ["Angular", "TypeScript", "C#", "ASP.NET Core", "SQL", "SCSS"],
-    },
-    {
-      role: "Estagiário de Desenvolvimento de Software",
-      org: "MassEnergize",
-      where: "Remoto — Massachusetts",
-      when: "Mai – Ago 2024",
-      bullets: [
-        "Desenvolvi funcionalidades para um app React Native de sustentabilidade usado por mais de 25 comunidades; retenção +15%.",
-        "Reduzi a taxa de crashes em 30% por meio de revisões de código, debugging e testes beta multiplataforma.",
-        "Coordenei especificações, prioridades de bugs e fluxos de CI/CD — ciclos de deploy 25% mais rápidos.",
-      ],
-      stack: ["React Native", "JavaScript", "Git", "CI/CD"],
-    },
-    {
-      role: "Analista de Desenvolvimento",
-      org: "BRASA — Brazilian Student Association",
-      where: "Remoto",
-      when: "Jul – Out 2022",
-      bullets: [
-        "Desenvolvi ferramentas de frontend com uma equipe de cinco pessoas para a plataforma do maior evento de estudantes brasileiros do mundo.",
-      ],
-      stack: ["React", "JavaScript", "CSS"],
-    },
-  ],
-
-  teaching: [
-    {
-      role: "Teaching Fellow — Estrutura de Máquina & Linguagem de Montagem",
-      org: "Tufts CS",
-      when: "Ago 2025 – Presente",
-      note: "TF de Planejamento: coordeno mais de 30 monitores em um curso de sistemas para 150 alunos; oriento sobre C, x86-64, GDB/Valgrind; escrevo suítes de testes e aprimoro especificações de atividades.",
-    },
-    {
-      role: "Monitor — Estrutura de Máquina & Linguagem de Montagem",
-      org: "Tufts CS",
-      when: "Ago 2024 – Jul 2025",
-      note: "Revisões de código para mais de 150 alunos; co-desenvolvi atividades e avaliações com o professor e a equipe de monitores.",
-    },
-    {
-      role: "Monitor — Introdução à Ciência da Computação",
-      org: "Tufts CS",
-      when: "Ago 2023 – Mai 2024",
-      note: "Revisões de código para mais de 300 alunos de introdução; colaborei em conteúdo, atividades e avaliações do curso.",
-    },
-    {
-      role: "Tutor — Português, Cálculo I, Introdução à CS",
-      org: "Tufts StAAR Center",
-      when: "Ago 2023 – Jul 2025",
-      note: "Dois anos de tutoria individual pelo Centro de Recursos Acadêmicos e Acessibilidade Estudantil.",
-    },
-  ],
-
-  community: [
-    {
-      role: "Vice-Presidente",
-      org: "BRASA na Tufts",
-      when: "Mai 2023 – Mai 2025",
-      note: "Lideração de programação cultural e engajamento comunitário pela Associação de Estudantes Brasileiros — mais de 10 eventos por ano, crescimento de ~35% nos membros, parceria contínua com o Departamento de Línguas Românicas.",
-    },
-    {
-      role: "Consultor Internacional de Pares (Graduação)",
-      org: "Centro Internacional da Tufts",
-      when: "Mai 2023 – Mai 2024",
-      note: "Reuniões quinzenais de apoio para mais de 70 estudantes internacionais; elaboração de materiais de integração com uma equipe de 7 pessoas.",
-    },
-    {
-      role: "Mentor — BRASA Pré-Foundations",
-      org: "BRASA",
-      when: "Mai 2023 – Jan 2024",
-      note: "Orientei estudantes brasileiros do ensino médio no processo de candidatura a universidades americanas.",
-    },
-  ],
+  experience: {
+    relevant: [
+      {
+        role: "Estagiário de Engenharia de Software",
+        org: "Freepoint Commodities",
+        where: "Stamford, CT",
+        when: "Jun – Ago 2025",
+        bullets: [
+          "Reconstruí a UI principal de uma plataforma legada de trading de commodities em C# com Angular + TypeScript + SCSS, desbloqueando o desenvolvimento de novos recursos.",
+          "Refatorei stored procedures SQL de alto volume, reduzindo o tempo de consulta de relatórios bancários de 4 minutos para 15 segundos.",
+          "Implementei recursos avançados no AG Grid — filtros multi-coluna, alternância de contas, exportações dinâmicas, renderizadores customizados — usados diariamente por traders.",
+          "Integrei permissões baseadas em papel de usuário no frontend e no backend ASP.NET Core, reforçando segurança e controle de acesso a dados financeiros sensíveis.",
+        ],
+        stack: ["Angular", "TypeScript", "C#", "ASP.NET Core", "SQL", "SCSS"],
+      },
+      {
+        role: "Estagiário de Desenvolvimento de Software",
+        org: "MassEnergize",
+        where: "Remoto — Massachusetts",
+        when: "Mai – Ago 2024",
+        bullets: [
+          "Desenvolvi funcionalidades para um app React Native de sustentabilidade usado por mais de 25 comunidades; retenção +15%.",
+          "Reduzi a taxa de crashes em 30% por meio de revisões de código, debugging e testes beta multiplataforma.",
+          "Coordenei especificações, prioridades de bugs e fluxos de CI/CD — ciclos de deploy 25% mais rápidos.",
+        ],
+        stack: ["React Native", "JavaScript", "Git", "CI/CD"],
+      },
+      {
+        role: "Teaching Fellow — Estrutura de Máquina & Linguagem de Montagem",
+        org: "Tufts CS",
+        when: "Ago 2025 – Presente",
+        note: "TF de Planejamento: coordeno mais de 30 monitores em um curso de sistemas para 150 alunos; oriento sobre C, x86-64, GDB/Valgrind; escrevo suítes de testes e aprimoro especificações de atividades.",
+      },
+      {
+        role: "Analista de Desenvolvimento",
+        org: "BRASA — Brazilian Student Association",
+        where: "Remoto",
+        when: "Jul – Out 2022",
+        bullets: [
+          "Desenvolvi ferramentas de frontend com uma equipe de cinco pessoas para a plataforma do maior evento de estudantes brasileiros do mundo.",
+        ],
+        stack: ["React", "JavaScript", "CSS"],
+      },
+    ],
+    other: [
+      {
+        role: "Monitor — Estrutura de Máquina & Linguagem de Montagem",
+        org: "Tufts CS",
+        when: "Ago 2024 – Jul 2025",
+        note: "Revisões de código para mais de 150 alunos; co-desenvolvi atividades e avaliações com o professor e a equipe de monitores.",
+      },
+      {
+        role: "Monitor — Introdução à Ciência da Computação",
+        org: "Tufts CS",
+        when: "Ago 2023 – Mai 2024",
+        note: "Revisões de código para mais de 300 alunos de introdução; colaborei em conteúdo, atividades e avaliações do curso.",
+      },
+      {
+        role: "Tutor — Português, Cálculo I, Introdução à CS",
+        org: "Tufts StAAR Center",
+        when: "Ago 2023 – Jul 2025",
+        note: "Dois anos de tutoria individual pelo Centro de Recursos Acadêmicos e Acessibilidade Estudantil.",
+      },
+      {
+        role: "Vice-Presidente",
+        org: "BRASA na Tufts",
+        when: "Mai 2023 – Mai 2025",
+        note: "Lideração de programação cultural e engajamento comunitário pela Associação de Estudantes Brasileiros — mais de 10 eventos por ano, crescimento de ~35% nos membros, parceria contínua com o Departamento de Línguas Românicas.",
+      },
+      {
+        role: "Consultor Internacional de Pares (Graduação)",
+        org: "Centro Internacional da Tufts",
+        when: "Mai 2023 – Mai 2024",
+        note: "Reuniões quinzenais de apoio para mais de 70 estudantes internacionais; elaboração de materiais de integração com uma equipe de 7 pessoas.",
+      },
+      {
+        role: "Mentor — BRASA Pré-Foundations",
+        org: "BRASA",
+        when: "Mai 2023 – Jan 2024",
+        note: "Orientei estudantes brasileiros do ensino médio no processo de candidatura a universidades americanas.",
+      },
+    ],
+  },
 
   projects: [
     {
@@ -297,7 +295,7 @@ const pt: Locale = {
   ui: {
     nav: {
       home: "início",
-      about: "sobre",
+      experience: "experiência",
       projects: "projetos",
       termLabel: "term",
       termAriaLabel: "Abrir terminal (pressione ~ para alternar)",
@@ -306,37 +304,29 @@ const pt: Locale = {
     home: {
       lead1Before: "Sou ",
       lead1After:
-        ", formado em Ciência da Computação pela Tufts. Trabalho em problemas de sistemas — protocolos, compiladores, máquinas virtuais — e me importo com a interface entre pessoas e o software por baixo.",
+        ", formado em Ciência da Computação pela Tufts. Trabalho em problemas de sistemas (protocolos, compiladores, máquinas virtuais) e me importo com a interface entre pessoas e o software por baixo.",
       lead2:
-        "Sou de Alexandria, no Nordeste brasileiro. Combino Ciência da Computação com design de Fatores Humanos e me interesso por trabalho interdisciplinar — entre engenharia, design, pesquisa e impacto social.",
-      caption: "Alexandria, BR → Somerville, MA",
+        "Sou de Alexandria, no Nordeste brasileiro. Combino Ciência da Computação com design de Fatores Humanos e me interesso por trabalho interdisciplinar (entre engenharia, design, pesquisa e impacto social).",
+      openToWork: "Aberto a oportunidades",
       kv: {
-        education: "formação",
-        gpa: "gpa",
-        from: "origem",
-        basedIn: "morando em",
         email: "e-mail",
         github: "github",
         linkedin: "linkedin",
         resume: "currículo",
       },
-      elsewhereHeading: "outras páginas",
-      elsewhereAbout: "Sobre — experiência, formação & prêmios",
-      elsewhereProjects: "Projetos — quatro coisas que construí do zero",
-    },
-    about: {
+      educationHeading: "formação",
       courseworkLabel: "disciplinas relevantes",
-      sections: {
-        education: "formação",
-        engineeringExp: "experiência — engenharia",
-        teachingExp: "experiência — ensino",
-        skills: "habilidades",
-        honors: "honras & prêmios",
-      },
+      honorsHeading: "honras & prêmios",
+      blogHeading: "blog",
+      blogEmpty:
+        "Notas sobre sistemas, design e as coisas que eu construo — em breve.",
+    },
+    experience: {
+      relevantHeading: "experiência relevante em engenharia",
+      otherHeading: "outras experiências",
+      skillsHeading: "habilidades",
     },
     projects: {
-      intro:
-        "Maiormente focado em sistemas: protocolos, compiladores, máquinas virtuais. O tipo de trabalho em que a única saída é ler o assembly que seu código gera.",
       statusLabels: {
         completed: "concluído",
         "in-progress": "em andamento",

@@ -29,7 +29,7 @@ type Props = {
 const HELP_TEXT = `available commands:
   help / ?         this list
   ls               list pages and files
-  cd <page>        go to: home, about, projects
+  cd <page>        go to: home, experience, projects
   whoami           bio
   cat <file>       read: now, skills, awards, resume.pdf
   projects         list projects
@@ -43,13 +43,13 @@ const HELP_TEXT = `available commands:
 const TREE = `~
 ├── home/
 │   ├── hero
-│   ├── now/
-│   └── selected-work
-├── about/
 │   ├── education
-│   ├── experience/
-│   ├── skills
-│   └── awards
+│   ├── awards
+│   └── blog
+├── experience/
+│   ├── relevant
+│   ├── other
+│   └── skills
 ├── projects/
 │   ├── 01-filecopy
 │   ├── 02-rpc-framework
@@ -170,7 +170,7 @@ export default function TerminalOverlay({ onClose }: Props) {
         case "ls":
           append({
             kind: "block",
-            text: "home  about  projects  resume.pdf  now  awards  skills",
+            text: "home  experience  projects  resume.pdf  now  awards  skills",
           });
           break;
 
@@ -183,7 +183,8 @@ export default function TerminalOverlay({ onClose }: Props) {
           const clean = target.replace(/^\/+|\/+$/g, "");
           const pages: Record<string, string> = {
             home: "/",
-            about: "/about",
+            experience: "/experience",
+            about: "/experience", // alias — the old name still works
             projects: "/projects",
           };
           if (clean === "..") {
