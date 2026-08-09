@@ -3,7 +3,7 @@
 import { useLang } from "@/context/LanguageContext";
 
 export default function Footer() {
-  const { data, ui } = useLang();
+  const { ui } = useLang();
   // Split "press ~ for terminal" / "pressione ~ para o terminal" on the tilde
   const [before, after] = ui.footer.termHint.split("~");
 
@@ -15,31 +15,6 @@ export default function Footer() {
           <span className="font-display text-sm italic text-ink-soft">
             moizés almeida
           </span>
-        </span>
-
-        <span className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <a
-            className="link-wipe text-ink-soft transition-colors hover:text-mint"
-            href={`https://github.com/${data.github}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            github
-          </a>
-          <a
-            className="link-wipe text-ink-soft transition-colors hover:text-mint"
-            href={`https://linkedin.com/in/${data.linkedin}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            linkedin
-          </a>
-          <a
-            className="link-wipe text-ink-soft transition-colors hover:text-mint"
-            href={`mailto:${data.email}`}
-          >
-            email
-          </a>
         </span>
 
         <span className="whitespace-nowrap">

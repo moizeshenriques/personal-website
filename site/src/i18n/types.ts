@@ -5,7 +5,7 @@ export type Lang = "en" | "pt";
 export type UiStrings = {
   nav: {
     home: string;
-    about: string;
+    experience: string;
     projects: string;
     termLabel: string;
     termAriaLabel: string;
@@ -15,33 +15,25 @@ export type UiStrings = {
     lead1Before: string;
     lead1After: string;
     lead2: string;
-    caption: string;
+    openToWork: string;
     kv: {
-      education: string;
-      gpa: string;
-      from: string;
-      basedIn: string;
       email: string;
       github: string;
       linkedin: string;
       resume: string;
     };
-    elsewhereHeading: string;
-    elsewhereAbout: string;
-    elsewhereProjects: string;
-  };
-  about: {
+    educationHeading: string;
     courseworkLabel: string;
-    sections: {
-      education: string;
-      engineeringExp: string;
-      teachingExp: string;
-      skills: string;
-      honors: string;
-    };
+    honorsHeading: string;
+    blogHeading: string;
+    blogEmpty: string;
+  };
+  experience: {
+    relevantHeading: string;
+    otherHeading: string;
+    skillsHeading: string;
   };
   projects: {
-    intro: string;
     statusLabels: Record<string, string>;
   };
   footer: {
