@@ -1,10 +1,11 @@
+"use client";
+
 import { useEffect, useRef } from "react";
 
 /**
- * Subtle Matrix-style "digital rain" for the home page background.
- * Canvas-based, mint-tinted to match the theme, throttled for a terminal-ish
- * cadence, and paused when the tab is hidden. Honors prefers-reduced-motion by
- * staying blank.
+ * Subtle Matrix-style "digital rain" behind the page. Canvas-based,
+ * mint-tinted, throttled for a terminal-ish cadence, and paused when the tab
+ * is hidden. Honors prefers-reduced-motion by staying blank.
  */
 export default function MatrixRain() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -41,7 +42,7 @@ export default function MatrixRain() {
       cv.style.width = `${width}px`;
       cv.style.height = `${height}px`;
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      g.font = `${fontSize}px "JetBrains Mono", ui-monospace, monospace`;
+      g.font = `${fontSize}px var(--font-jetbrains), ui-monospace, monospace`;
       g.textBaseline = "top";
       columns = Math.ceil(width / fontSize);
       // Start each column at a random height above the fold for a staggered rain

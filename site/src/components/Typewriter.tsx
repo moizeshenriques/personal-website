@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
 
 type TypewriterProps = {
@@ -28,10 +30,16 @@ export default function Typewriter({
   showCursor = true,
   onDone,
 }: TypewriterProps) {
-  const reduce = prefersReduced();
+  // `reduce` must start false so server and client render identically;
+  // it is re-evaluated on mount before any typing begins.
+  const [reduce, setReduce] = useState(false);
   const [count, setCount] = useState(0);
   const [started, setStarted] = useState(false);
   const doneFired = useRef(false);
+
+  useEffect(() => {
+    setReduce(prefersReduced());
+  }, []);
 
   // Kick off typing after the initial delay.
   useEffect(() => {

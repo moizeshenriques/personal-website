@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+/* ── Design tokens (midnight palette — unchanged) ─────── */
+@theme inline {
+  --color-paper: #0c1a2e;
+  --color-paper-2: #14253e;
+  --color-ink: #c8ede0;
+  --color-ink-soft: #8fb9ab;
+  --color-ink-mute: #5d8275;
+  --color-mint: oklch(82% 0.13 165);
+  --color-coral: oklch(76% 0.14 32);
+  --color-electric: oklch(82% 0.22 150);
+  --color-hairline: rgba(200, 237, 224, 0.13);
+  --color-card: rgba(200, 237, 224, 0.035);
+
+  --font-display: var(--font-instrument), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ── Base ─────────────────────────────────────────────── */
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.terminal-on {
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--color-mint);
+  color: var(--color-paper);
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-coral);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ── Underline-wipe link (site-wide link language) ────── */
+.link-wipe {
+  position: relative;
+  text-decoration: none;
+}
+
+.link-wipe::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s var(--ease-out-soft);
+}
+
+.link-wipe:hover::after,
+.link-wipe.link-wipe-on::after {
+  transform: scaleX(1);
+}
+
+/* ── Typewriter cursor ────────────────────────────────── */
+.tw-cursor {
+  display: inline-block;
+  margin-left: 1px;
+  color: var(--color-mint);
+  animation: tw-blink 1s steps(2, start) infinite;
+}
+
+.tw-cursor--idle {
+  color: var(--color-electric);
+}
+
+@keyframes tw-blink {
+  to {
+    opacity: 0;
+  }
+}
+
+/* ── Matrix rain (global background) ──────────────────── */
+.matrix-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  -webkit-mask-image: radial-gradient(
+    ellipse 68% 60% at 50% 42%,
+    rgba(0, 0, 0, 0.06) 0%,
+    rgba(0, 0, 0, 0.6) 58%,
+    rgba(0, 0, 0, 0.9) 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 68% 60% at 50% 42%,
+    rgba(0, 0, 0, 0.06) 0%,
+    rgba(0, 0, 0, 0.6) 58%,
+    rgba(0, 0, 0, 0.9) 100%
+  );
+}
+
+/* ── Cursor glow ──────────────────────────────────────── */
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 200;
+  opacity: 0;
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+  background: radial-gradient(
+    circle,
+    rgba(122, 214, 170, 0.55) 0%,
+    rgba(122, 214, 170, 0) 70%
+  );
+  transition: opacity 0.35s ease;
+}
+
+.cursor-glow--active {
+  opacity: 0.85;
+}
+
+/* ── Terminal overlay ─────────────────────────────────── */
+.term-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #0a1018;
+  color: #c8ffb8;
+  font-family: var(--font-mono);
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.5rem;
+}
+
+.term-input {
+  caret-color: var(--color-electric);
+}
+
+.term-input:focus-visible {
+  outline: none;
+}
+
+.blink {
+  animation: tw-blink 1s steps(2, start) infinite;
+}
+
+.scroll-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Hero name glow ───────────────────────────────────── */
+.hero-name {
+  position: relative;
+}
+
+.hero-name::before {
+  content: "";
+  position: absolute;
+  inset: -20% -10%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 55% 60% at 28% 50%,
+    rgba(122, 214, 170, 0.08) 0%,
+    transparent 70%
+  );
+}
+
+/* ── Reduced motion ───────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .tw-cursor,
+  .blink {
+    animation: none;
+  }
+
+  .link-wipe::after,
+  .cursor-glow {
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
