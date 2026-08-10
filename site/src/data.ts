@@ -63,6 +63,16 @@ export type Education = {
   detail: string;
 };
 
+export type BlogPost = {
+  title: string;
+  kind: string;
+  year: string;
+  blurb: string;
+  tags: string[];
+  /** Link to the published piece (opens in a new tab). */
+  href: string;
+};
+
 export type SiteData = {
   name: string;
   fullName: string;
@@ -82,6 +92,7 @@ export type SiteData = {
   awards: Award[];
   coursework: string[];
   education: Education[];
+  blog: BlogPost[];
 };
 
 const data: SiteData = {
@@ -370,6 +381,27 @@ const data: SiteData = {
       when: "Jul – Aug 2021",
       detail:
         "Selective virtual bootcamp for emerging Latin American student leaders.",
+    },
+  ],
+
+  blog: [
+    {
+      title: "SVG vs HTML5 Canvas",
+      kind: "Essay — Web graphics & architecture",
+      year: "2025",
+      blurb:
+        "A research paper on why the web needs both SVG and Canvas — read through the Rule of Least Power, document-versus-application architectures, and the web's bias toward evolvability and forwards compatibility.",
+      tags: ["HTML", "Technical writing", "Web architecture"],
+      href: "/blog/svg-vs-canvas/index.html",
+    },
+    {
+      title: "Summer of Sound",
+      kind: "Web — Hand-coded HTML/CSS",
+      year: "2025",
+      blurb:
+        "An early hand-written page with switchable Classic/Modern stylesheets, a Spotify-linked gallery, and an embedded playlist — a love letter to a summer of jazz, blues, and indie.",
+      tags: ["HTML", "CSS", "Alternate stylesheets"],
+      href: "/blog/summer-of-sound/index.html",
     },
   ],
 };

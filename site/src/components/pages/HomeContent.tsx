@@ -207,13 +207,55 @@ export default function HomeContent() {
       {/* ── Blog ─────────────────────────────────────────── */}
       <Section className="mt-16">
         <SectionHead index="03" label={ui.home.blogHeading} />
-        <Item>
-          <div className="rounded-xl border border-dashed border-hairline bg-card px-6 py-8 text-center">
-            <p className="m-0 font-mono text-sm text-ink-mute">
-              {ui.home.blogEmpty}
-            </p>
+        {data.blog.length === 0 ? (
+          <Item>
+            <div className="rounded-xl border border-dashed border-hairline bg-card px-6 py-8 text-center">
+              <p className="m-0 font-mono text-sm text-ink-mute">
+                {ui.home.blogEmpty}
+              </p>
+            </div>
+          </Item>
+        ) : (
+          <div className="grid gap-4 sm:grid-cols-2">
+            {data.blog.map((post, i) => (
+              <Item key={i}>
+                <a
+                  href={post.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex h-full flex-col rounded-xl border border-hairline bg-card p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-mint/35 hover:shadow-[0_16px_48px_-20px_rgba(122,214,170,0.3)]"
+                >
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="font-mono text-[11px] text-coral">
+                      {post.kind}
+                    </span>
+                    <span className="font-mono text-[11px] text-ink-mute">
+                      {post.year}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-2 flex items-center justify-between gap-2 font-display text-xl text-ink transition-colors group-hover:text-mint">
+                    {post.title}
+                    <span
+                      className="font-mono text-mint transition-transform duration-300 group-hover:translate-x-1"
+                      aria-hidden="true"
+                    >
+                      ↗
+                    </span>
+                  </h3>
+
+                  <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                    {post.blurb}
+                  </p>
+
+                  <div className="mt-4 pt-1">
+                    <Chips items={post.tags} />
+                  </div>
+                </a>
+              </Item>
+            ))}
           </div>
-        </Item>
+        )}
       </Section>
     </div>
   );

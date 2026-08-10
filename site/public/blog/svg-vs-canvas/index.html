@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CS117 Final Project</title>
+</head>
+<body>
+  <header>
+    <h1>SVG vs HTML5 Canvas: Web Graphics and Design Trade-Offs</h1>
+    <p><strong>Name:</strong> Moizes Almeida</p>
+    <p><strong>CS Login:</strong> malmei01</p>
+    <p><strong>Email:</strong> <a href="mailto:moizes.almeida@tufts.edu">moizes.almeida@tufts.edu</a></p>
+  </header>
+  
+  <section id="introduction">
+    <h2>1. Introduction</h2>
+
+    <p>
+        In modern Web platforms, two main technologies are used for rendering 
+        graphics: Scalable Vector Graphics (SVG) and the HTML 5 <code>&lt;canvas&gt;</code> element.
+        Both technologies are used to draw shapes, images, and animations on web pages,
+        yet they have different design philosophies and use cases. SVG uses a declarative and 
+        document-based format, and <code>&lt;canvas&gt;</code> provides imperative and 
+				application-based API drawings. One may wonder, <i>"Why does the Web need both?"</i>
+    </p>
+
+    <p>
+        SVG was first introduced and standardized in 2001 by the World Wide Web 
+        Consortium (W3C) as an open standard for vector graphics as an XML-based markup language 
+        that describes graphics declaratively <a href="#svg-spec">[1]</a>. Canvas,
+        on the other hand, was introduced by Apple in 2004 and later incorporated into 
+        the HTML5 specification, and it provides a JavaScript API for immediate-mode rendering 
+        <a href="#canvas-wiki">[2]</a>. While SVG integrates directly into the Document Object Model (DOM), 
+        Canvas operates as a bitmap drawing surface controlled entirely through code 
+        <a href="#canvas-html5">[3]</a>.
+    </p>
+
+    <p>
+        This paper seeks to examine the coexistence of SVG and Canvas on the Web platform 
+        through the lens of software architecture and distributed systems principles. 
+        We'll analyze how the <strong>Rule of Least Power</strong>, opting for less 
+        computationally powerful languages when they are sufficient <a href="#least-power">[4]</a>, helps explain 
+        when each technology is appropriate. We will explore how <strong>document versus
+        application architectures</strong> lead to different design tradeoffs in 
+        accessibility, performance, and developer experience <a href="#svg-canvas">[5]</a>. 
+        Finally, we will examine how the Web's commitment to <strong>evolvability and forwards compatibility</strong>
+        influenced both technologies to thrive rather than forcing an either-or choice <a href="#svg-charter">[6]</a>.
+    </p>
+
+    <p>
+        What we hope to show is that the answer to "why both?" reveals that rather than 
+        being redundant, both SVG and Canvas serve complementary roles on the Web, 
+        each excelling in scenarios where the other falls short <a href="#svg-canvas">[5]</a>. 
+        Comprehending this division clarifies broader principles about when to add a new 
+        capability to a platform and how to design technologies that can coexist harmoniously.
+    </p>
+  </section>
+ 
+  <section id="background">
+    <h2>2. Web Graphics Before HTML5</h2>
+
+    <p>
+        Before HTML5 introduced native graphics capabilities, web developers struggled 
+        with significant limitations when trying to create visual content. For decades, 
+        the Web primarily relied on raster images (e.g., GIF, PNG, JPEG) for graphics, 
+        which could display static content but provided little to no interactivity or 
+        dynamic rendering <a href="#canvas-wiki">[2]</a>. When developers needed more 
+        complex and interactive graphics, animations, or any rich visualizations, they 
+        turned to proprietary browser-based plugins, such as Adobe Flash and Microsoft 
+        Silverlight. These plugins allowed for powerful graphics capabilities but came 
+        at the cost of requiring users to install additional software, creating security 
+        vulnerabilities, breaking the web's open standards essence, and led to significant 
+        accessibility issues <a href="#svg-canvas">[5]</a>. The plugin model also 
+        fundamentally contradicted the Web's vision as a universal, platform-independent 
+        technology accessible through any standards-compliant browser.
+    </p>
+
+    <p>
+        Then, SVG surged as an attempt to address these limitations by providing 
+        open standards-based vector graphics directly in the browser. W3C's SVG 
+        provided a way to describe two-dimensional vector graphics declaratively 
+        using XML syntax, allowing for resolution-independent images that could scale 
+        <a href="#svg-spec">[1]</a>. This vector-based approach and scalability 
+        capabilities made SVG ideal for logos, icons, and responsive designs 
+        <a href="#geeksforgeeks">[7]</a>. Since SVG elements are part of the DOM, 
+        they can be integrated with CSS for styling and JavaScript for interactivity, 
+        and they can be indexed by search engines and accessed by assistive technologies 
+        such as screen readers <a href="#medium-svg-canvas">[8]</a><a href="#jointjs">[9]</a>.
+				However, SVG alone did not solve all use cases, particularly those involving 
+				pixel-level manipulation, high-performance rendering, or dynamic graphics 
+				like games <a href="#stkof-svg-canvas">[10]</a><a href="#sitepoint">[11]</a>.
+    </p>
+
+		<p>
+				The development of HTML5 posed a decisive movement towards native browser 
+				capabilities and stayed away from plugins reliance. The introduction of the 
+				<code>&lt;canvas&gt;</code> element was a crucial moment in this evolution 
+				<a href="#canvas-wiki">[2]</a>. Canvas provides a bitmap surface that allows 
+				developers to draw on it using JavaScript <a href="#canvas-html5">[3]</a>
+				<a href="#msdn-canvas-svg">[12]</a>. Rather than the declarative and retained-mode 
+				approach of SVG, <code>&lt;canvas&gt;</code> follows an immediate-mode rendering model, 
+				requiring developers to manually manage redrawing when changes occur 
+				<a href="#stkof-svg-canvas">[10]</a><a href="#sitepoint">[11]</a>. This 
+				particular model makes Canvas appropriate for scenarios that demand high 
+				performance and manipulation of individual pixels, providing real-time 
+				data visualizations for games and simulations <a href="#msdn-canvas-svg">[12]</a>
+				<a href="#cubet">[13]</a>.
+		</p>
+
+		<p>
+				The coexistence of both of these styling technologies was necessary. Even 
+				though early JavaScript libraries like Raphaël, released in 2008, attempted 
+				to abstract over both SVG and Canvas by using SVG for most browsers, it fell 
+				back to VML for older versions of Internet Explorer <a href="#raphael">[14]</a>.
+				This showed that developers needed cross-browser vector graphics support.
+				Meanwhile, Canvas provided capabilities that SVG struggled with due to its 
+				performance limitations, fully filling a different niche in Web graphics 
+				<a href="#hackernews">[15]</a><a href="#stkof-charts">[16]</a>.
+		</p>
+
+		<p>
+				This architecture decision reflected the Web's broader commitment to its 
+				principles, where it provides both a declarative vector format like SVG 
+				and an imperative raster API like Canvas. Instead of forcing developers to
+				choose one over the other, the Web embraced the Rule of Least Power: it's 
+				up to developers to choose the appropriate, least-powerful tool that is 
+				suitable for the task at hand <a href="#least-power">[4]</a>. This dual approach, 
+				where the declarative nature of SVG makes graphics more searchable, analyzable, 
+				and evolvable <a href="#jointjs">[9]</a>, and the imperative nature of 
+				<code>&lt;canvas&gt;</code> offers the flexibility for high-performance rendering while 
+				accepting the tradeoff of accessibility and searchability <a href="#accessibility-paper">[17]</a>
+				<a href="#canvas-accessibility">[18]</a>, has allowed the Web to evolve 
+				and developers to choose based on their specific needs <a href="#svg-canvas">[5]</a>.
+		</p>
+  </section>
+
+  <section id="technical-overview">
+    <h2>3. Technical Overview of SVG and Canvas</h2>
+
+    <h3>3.1 SVG: Scalable Vector Graphics</h3>
+
+		<p>
+				SVG is a XML-based language for describing two-dimensional vector graphics 
+				through mathematical descriptions of text, shapes, and paths <a href="#svg-spec">[1]</a>
+				<a href="#geeksforgeeks">[7]</a>. Whether <code>&lt;rect&gt;</code>, <code>&lt;path&gt;</code>, 
+				or <code>&lt;circle&gt;</code>, each SVG element exists as a node in the 
+				DOM, making it directly accessible to CSS for styling and JavaScript for manipulation 
+				<a href="#stkof-svg-canvas">[10]</a>. This DOM-based structure provides 
+				resolution independence (graphics remain crisp at any scale), individual element 
+				naming and linking (supporting the Web's principle of global naming and linkability), 
+				and supports partial understanding for forwards compatibility (browsers can ignore
+				unknown elements or attributes) <a href="#jointjs">[9]</a><a href="#msdn-canvas-svg">[12]</a>.
+		</p>
+
+    <h3>3.2 HTML5 &lt;canvas&gt;</h3>
+
+		<p>
+				The HTML5 <code>&lt;canvas&gt;</code> element provides a bitmap drawing surface
+				that JavaScript draws on using the Canvas 2D API <a href="#canvas-html5">[3]</a>. 
+				Canvas operates in immediate mode, where drawing commands modify the pixel data 
+				in the bitmap, and the canvas does not retain any information about what was drawn 
+				<a href="#canvas-wiki">[2]</a><a href="#sitepoint">[11]</a>. This imperative and 
+				application-oriented approach gives developers pixel-level control and high performance 
+				for scenarios like games and real-time visualizations <a href="#msdn-canvas-svg">[12]</a>. 
+				However, the canvas is a single DOM element without individual sub-elements 
+				that can be names or linked to, making it opaque to inspection tools and no 
+				built-in event handling for drawn shapes <a href="#jointjs">[9]</a>.
+		</p>
+
+    <h3>3.3 Key Conceptual and Practical Differences</h3>
+    
+    <p>
+				The fundamental difference between SVG and Canvas lies in the contrast
+				between document and application architectures. SVG represents graphics as 
+				vectors in which the developer describes what should appear, such as shapes,
+				attributes, and structure, and the browser is responsible for rendering them, 
+				which makes it to be a declarative language <a href="#svg-canvas">[5]</a>
+				<a href="#sitepoint">[11]</a>. Canvas, on the other hand, is imperative: 
+				the developer writes explicit instructions telling the browser exactly how 
+				to draw pixel by pixel <a href="#canvas-html5">[3]</a><a href="#medium-svg-canvas">[8]</a>.
+		</p>
+
+		<p>
+				This distinction carries significant implications. Since SVG elements are part
+				of the DOM, they can be styled with CSS, automatically supporting standard web 
+				interactions such as <code>:hover</code> effects, click events, accessibility 
+				features, and inspection in browser developer tools <a href="#svg-spec">[1]</a>.
+				Canvas, however, requires developers to manually handle these features: hit
+				detection involves tracking mouse coordinates and comparing them against stored 
+				object positions, and accessibility must be provided through separate mechanisms
+				such as fallback content <a href="#canvas-html5">[3]</a><a href="#canvas-accessibility">[18]</a>.
+		</p>
+
+		<p>
+				The Rule of Least Power also helps explain this difference. SVG, being a declarative 
+				language that is computationally powerful, enables analysis, reuse, and 
+				transformation of graphics, making it suitable for scenarios where SGV content 
+				can be parsed, indexed, and manipulated by tools and browsers, all because its 
+				structure is explicit and self-describing <a href="#least-power">[4]</a> 
+				<a href="#medium-svg-canvas">[8]</a>. Canvas, being imperative and more powerful, 
+				trades off analysis capabilities for flexibility and performance, making it apt for 
+				developers to ultimately draw just pixels, enabling a rendering that is dynamic 
+				and arbitrary <a href="#sitepoint">[11]</a><a href="#msdn-canvas-svg">[12]</a>.
+		</p>
+
+		<p>
+				There are also performance characteristics that are different yet in important ways. 
+				SVG's performance can degrade when the number of DOM elements increases significantly.
+				Rendering thousands of individual shapes can slow down the browsers <a href="#stkof-charts">[16]</a>. 
+				Canvas's performance, however, is dependent on the number of pixels being drawn. 
+				A small canvas with many objects can be fast, while a large canvas requires more 
+				computational work no matter the complexity of the scene <a href="#svg-canvas">[5]</a>
+				<a href="#hackernews">[15]</a>.
+		</p>
+  </section>
+
+  <section id="tradeoffs">
+    <h2>4. Trade-Off Analysis: Strengths and Weaknesses</h2>
+
+    <h3>4.1 Advantages of SVG</h3>
+    
+    <p>
+				Because SVGs are independent of resolution, it is ideal for responsive designs 
+				on the Web, so graphics remain crisp and clear whether seen on a mobile screen 
+				or a 4K desktop monitor <a href="#msdn-canvas-svg">[12]</a><a href="#jointjs">[9]</a>.
+				Furthermore, SVG elements exist in the DOM, therefore developers can combine 
+				well-known web technologies such as CSS for styling, JavaScript event listeners 
+				for interactivity, and accessibility features for screen readers <a href="#svg-spec">[1]</a>. 
+				Another powerful aspect of SVG is that its structure and text can be indexed by 
+				search engines, making it SEO-friendly and supporting assistive technologies 
+				to access semantic information about the graphics and their relationships 
+				<a href="#medium-svg-canvas">[8]</a><a href="#jointjs">[9]</a>.
+		</p>
+
+		<p>
+				The principle of naming and linking is also well supported in SVG. Each 
+				individual element can have an ID attribute, allowing developers to reference them, 
+				link, or manipulate them independently <a href="#svg-spec">[1]</a>. This capability 
+				enables more sophisticated interactions without complicated hit detection logic 
+				or coordinate tracking. For example, clicking a specific region of a diagram, 
+				styling countries differently on a map, or animating individual parts of a logo 
+				becomes more straightforward by using SVG graphics <a href="#svg-canvas">[5]</a>
+				<a href="#svg-access">[19]</a>. Also, because of the declarative nature of SVGs, 
+				it supports the principle of partial understanding: browsers may ignore 
+				unknown elements or attributes, allowing forwards compatibility for 
+				extensions and evolutions of the format <a href="#svg-spec">[1]</a>.
+		</p>
+
+    <h3>4.2 Limitations of SVG</h3>
+    
+    <p>
+				One of the main limitations of SVG is performance degradation when rendering
+				a significant amount of individual elements. Since each SVG shape is a DOM node, 
+				they must be parsed, styled, and maintained in memory by the browser, which 
+				may lead to slowdowns when visualizations deal with thousands of objects 
+				<a href="#hackernews">[15]</a><a href="#stkof-charts">[16]</a>. Additionally, 
+				while Canvas can efficiently handle rasterization of millions of elements into 
+				a single bitmap, SVG hits a performance wall as the number of shapes increases, 
+				as reported by a developer <a href="#hackernews">[15]</a>. 
+		</p>
+
+		<p>
+				Another key limitation is that for high-frequency animations or real-time 
+				updates, such as in games or simulations, SVG's overhead can be exposed. 
+				Constantly updating many DOM elements triggers browser layouts and repaints, 
+				which can create computational bottlenecks <a href="#svg-canvas">[5]</a>. 
+				Operations like applying custom image filters or processing video frames are 
+				complex and difficult to express in SVG due to its shape-based model 
+				<a href="#msdn-canvas-svg">[12]</a>. These limitations reflect the trade-off 
+				and a leaky abstraction: while SVG provides a clean graphics layer, the 
+				underlying DOM implementation details leak through as performance constraints 
+				at scale.
+		</p>
+
+    <h3>4.3 Advantages of Canvas</h3>
+    
+    <p>
+				Canvas excels in scenarios that require high-performance rendering with 
+				many dynamic objects, real-time simulations and animations, and games may 
+				benefit from Canvas's immediate-mode rendering <a href="#cubet">[13]</a>. Because Canvas 
+				redraws the entire frame each time, systems that need to update many objects 
+				frequently can do so efficiently without the overhead of managing individual 
+				DOM nodes <a href="#sitepoint">[11]</a>. A benchmark study showed that Canvas 
+				outperforms SVG significantly when dealing with thousands of objects, making it 
+				suitable for complex visualization and intensive graphics applications 
+				<a href="#performance">[20]</a>.
+		</p>
+
+		<p>
+				Canvas also provides pixel-level control, enabling sophisticated image 
+				processing capabilities. Developers can read and modify individual pixels 
+				to implement custom filters, effects, or real-time video processing 
+				<a href="#canvas-html5">[3]</a><a href="#html5-doctor">[21]</a>. Modern 
+				browsers optimize Canvas rendering pipelines, leveraging hardware and 
+				GPU acceleration to achieve smooth animations and high frame rates, further 
+				improving performance for complex graphics <a href="#msdn-canvas-svg">[12]</a>. 
+				A trade-off is deliberately made here: by exposing low-level pixel manipulations, 
+				Canvas breaks the layering abstraction principle, sacrificing semantic structure 
+				for performance and flexibility <a href="#stkof-svg-canvas">[10]</a>. 
+		</p>
+
+    <h3>4.4 Limitations of Canvas</h3>
+    
+    <p>
+				One of the main limitations of Canvas is its lack of accessibility features.
+				Due to Canvas's opacity to semantic structure, screen reader and assistive 
+				technologies cannot interpret pixels. Rather, they need text alternatives and 
+				structural information that Canvas doesn't provide natively <a href="#jointjs">[9]</a>
+				<a href="#canvas-accessibility">[18]</a>. Creating meaningful alternatives 
+				for graphics that are complex and interactive remains a challenge, even though 
+				developers can provide fallback content according to the HTML specification
+				<a href="#canvas-html5">[3]</a>. A study on data visualization accessibility 
+				showed that Canvas-based graphics creates many obstacles for blind users, 
+				who must rely on separate descriptions or data tables to understand the content, 
+				rather than directly accessing the graphics information <a href="#accessibility-paper">[17]</a>.
+		</p>
+
+		<p>
+				Due to its raster format, Canvas graphics lack resolution independence.
+				Zooming or displaying designs on high-resolution screens can lead to pixelated 
+				graphics or blurriness, causing a significant drawback for responsive web 
+				designs <a href="#geeksforgeeks">[7]</a><a href="#msdn-canvas-svg">[12]</a>. 
+				Additionally, because developer tools cannot inspect individual drawn objects, 
+				debugging is more challenging, affecting developers directly <a href="#jointjs">[9]</a>.
+				These limitations reflect the trade-offs made in Canvas's design, where 
+				the absence of naming implies that no individual element can be referenced 
+				or linked to because everything is drawn onto a single bitmap surface 
+				<a href="#stkof-svg-canvas">[10]</a>. This violates the Web's principle of 
+				least power, as Canvas requires full JavaScript for tasks that could be 
+				accomplished declaratively, like in SVG, adding unnecessary complexity and 
+				reducing the web's ability to index, transform, and repurpose graphics 
+				<a href="#least-power">[4]</a>.
+		</p>
+  </section>
+
+  <section id="history">
+    <h2>5. Historical Debate and Standards Process</h2>
+    
+    <p>
+				The coexistence of SVG and Canvas on the Web did not emerge from careful 
+				central planning but rather from parallel developments driven by different 
+				communities and use cases. The development of SVG began in the late 1990s, 
+				when competing proposals for vector graphics formats were submitted to the 
+				W3C by various companies, leading to the establishment of the SVG Working 
+				Group and the eventual standardization of SVG 1.0 in 2001 as a W3C Recommendation 
+				<a href="#svg-wiki">[22]</a>. SVG's design surged from the need for a scalable, 
+				comprehensive, and declarative XML language that could be integrated with 
+				the Web's standards, including CSS styling, DOM scripting, animation, and 
+				accessibility capabilities <a href="#svg-spec">[1]</a>.
+		</p>
+
+		<p>
+				Canvas, on the other hand, followed a different trajectory. It was first 
+				introduced by Apple in 2004 as a proprietary extension for Safari and 
+				Dashboard, aiming to provide a simple way to draw graphics programmatically 
+				and dynamically in WebKit-based applications <a href="#canvas-wiki">[2]</a>.
+				Canvas emerged from browser vendor experimentation, differently from SVG's 
+				standards-driven process. At first, Canvas was adopted by other browsers, 
+				such as Firefox and Opera, which led to its inclusion in the HTML5 specification 
+				by the Web Hypertext Application Technology Working Group (WHATWG) 
+				<a href="#hickson">[23]</a>. Because Canvas reached widespread use and support 
+				among browsers and developers much later than SVG, the Web community started 
+				questioning whether Canvas was even necessary.
+		</p>
+
+		<p>
+				Debates in web developer forums were centered around competing visions 
+				of web graphics. Supporters of SVG argued that Canvas's imperative API and 
+				immediate-mode represented a step back from SVG's declarative and standards-based 
+				approach. There was a criticism that Apple should have supported the SVG 
+				standard instead of creating a new proprietary technology, as documented 
+				by Ian Hickson, a HTML5 editor <a href="#hickson">[23]</a>. Accessibility 
+				advocates also brought up concerns around Canvas's pixel-based nature, 
+				which made it inherently less accessible to screen readers and potentially 
+				excluded users with disabilities <a href="#faulkner">[24]</a>. As a way to 
+				address Canvas's lack of accessibility and limitations, the W3C HTML 
+				Working Group debated extensively with proposals for semantic fallback content 
+				and hit regions <a href="#w3c-debate">[25]</a><a href="#w3c-email">[26]</a>. 
+		</p>
+
+		<p>
+				Browser vendors, on the contrary, argued that Canvas filled a critical gap 
+				in web graphics capabilities that SVG could not address effectively. Games, 
+				real-time visualizations, and applications requiring pixel-level manipulation 
+				are all tasks that demand high performance and flexibility, something SVG 
+				could not deliver at scale <a href="#canvas-wiki">[2]</a><a href="#msdn-canvas-svg">[12]</a>. 
+				Google performed some early experiments with Canvas to test it on high-performance 
+				applications, which demonstrated its potential, and Mozilla also embraced 
+				Canvas, defending it solved the problems that SVG was not designed to 
+				address <a href="#hickson">[23]</a>. The practical reality was that developers 
+				were already using Canvas widely by the time these debates were happening, 
+				making removal politically and technically unfeasible.
+		</p>
+
+		<p>
+				At the end of the day, the Web tends to accumulate capabilities rather than 
+				remove them, which reflects a fundamental characteristic of the Web and its 
+				history. The Web's distributed nature and governance means that once a technology 
+				is widely adopted by developers and supported by browsers and vendors, it becomes 
+				nearly impossible to remove it regardless of theoretical debates. The SVG 
+				Working Group later on recognized this reality, focusing on improving the 
+				performance of SVG and its integration with Canvas rather than viewing them 
+				as competitors <a href="#svg-charter">[6]</a>. Thus, the result is a Web 
+				that supports both SVG and Canvas, with declarative and imperative graphics. 
+				This decision reflects the Web's commitment to embracing diversity in solutions 
+				for different use cases rather than posing a binary choice. 
+		</p>
+  </section>
+
+  <section id="assessment">
+    <h2>6. Assessment and Recommendations</h2>
+    
+    <p>
+				Was supporting both SVG and Canvas a wise decision? Evidence suggests that it was, 
+				but it came at a cost. The Web's commitment to supporting both technologies reflects 
+				sound architecture principles, even if the way it was achieved was somewhat messy 
+				and decentralized.
+		</p>
+
+		<p>
+				The Rule of Least Power suggests that when multiple technologies can accomplish 
+				the same task, the one with the least computational power should be preferred 
+				if it is sufficient <a href="#least-power">[4]</a>. SVG, being a declarative language, 
+				makes graphics machine-readable, searchable, and transformable. Browsers,
+				search engines, and assistive technologies can analyze and repurpose SVG content 
+				easily because its structure is explicit and self-describing <a href="#medium-svg-canvas">[8]</a>.
+				Canvas, being imperative and more powerful, trades off analysis capabilities 
+				for flexibility. This is justified in scenarios where SVG's declarative model 
+				becomes a bottleneck rather than an enabler, such as in games, simulation, 
+				and real-time visualizations <a href="#sitepoint">[11]</a>. The Rule of 
+				Least Power doesn't imply that one technology should replace the other, but 
+				it simply suggests that developers should use only powerful languages when 
+				simpler alternatives aren't sufficient <a href="#least-power">[4]</a>. In 
+				this case, Canvas fills this role appropriately.
+		</p>
+
+		<p>
+				The DOM-based architecture of SVGs aligns well with the Web's principle of 
+				naming and linking. Each individual SVG element can be referenced directly, 
+				styled, and manipulated independently <a href="#svg-spec">[1]</a>. This capability 
+				enables smoother interactions and makes graphics first-class web citizens. 
+				Canvas, however, sacrifices these properties as drawn objects have no identity, 
+				cannot be linked to, and becomes opaque to inspection <a href="#stkof-svg-canvas">[10]</a>. 
+				For systems where naming and linking are critical and individual elements 
+				need identities, SVG's approach is superior in terms of architecture. 
+				It is also worth to mention that SVG supports partial understanding as browsers 
+				may ignore unknown elements or attributes while still rendering recognizable 
+				components, which enables forward compatibility <a href="#svg-spec">[1]</a>. 
+				Canvas, being imperative, does not support this mechanism. If JavaScript code 
+				references unsupported features, it may lead to runtime errors rather than 
+				graceful degradation. This makes SVG more robust in heterogeneous development 
+				environments. 
+		</p>
+
+		<p>
+				However, supporting both SVG and Canvas does introduce complexity for developers 
+				and browser vendors. Developers must understand the strengths and weaknesses 
+				of each technology to make informed choices based on their specific use cases. 
+				Browser vendors must maintain and optimize two separate rendering engines, 
+				which can lead to increased maintenance costs and potential inconsistencies 
+				in behavior across browsers. This complexity is a trade-off that the Web has 
+				accepted in order to provide flexibility and choice to developers. 
+		</p>
+
+		<p>
+				In practice, both technologies have found great adoption in different Web use cases, 
+				validating the decision to support both. SVG excells where its strengths are most 
+				needed, such as in icon systems (e.g. GitHub, X (former Twitter)), data visualization 
+				libraries (e.g. D3.js, which is SVG based with over 6 million weekly downloads on 
+				<code>npm</code> <a href="#d3js">[27]</a><a href="#d3npm">[28]</a>), and responsive 
+				web designs. A report on SVG usage points that over 63% of all websites use SVGs 
+				in 2025 <a href="#svg-report">[29]</a>. Canvas, meanwhile, has established its 
+				niche in high-performance applications, including browser-based games (e.g., Phaser 
+			  <a href="#phaser">[30]</a>), real-time dashboards, and creative tools like Adobe's 
+				Photoshop <a href="#photoshop">[31]</a>. Canvas's <code>Chart.js</code> reports 
+				over 6 million downloads on <code>npm</code> in the past year <a href="#npmtrends">[32]</a>, 
+				showing both technologies are widely used and necessary and continue to thrive among 
+				developers and the Web community. Some modern web applications even combine both
+				technologies, using SVG for static graphics and UI elements while leveraging Canvas for 
+				dynamic and performance-intensive tasks, demonstrating that the Web community 
+				hasn't converged to a single solution precisely because both are needed for 
+				different purposes.
+		</p>
+
+		<p>
+				It is important to acknowledge, though, that some questions remain and deserve further 
+				exploration. For instance, Canvas's accessibility gap remains a concern despite 
+				ongoing efforts to provide semantic alternatives and years of debate. Studies 
+				continue to document the challenges faced by screen reader users <a href="#accessibility-paper">[17]</a> 
+				and whether AI-generated descriptions or specialized APIs can help bridge this 
+				gap effectively. With the surge of WebGL and WebGPU for 3D graphics, is is also worth 
+				questioning whether the Web's strategy of accumulating capabilities will continue to hold, 
+				or if there will be a point where consolidation becomes necessary to avoid 
+				overwhelming complexity for developers and browser vendors <a href="#webgpu">[33]</a>.
+				Additionally, as browser engines improve, modern SVG implementations have made 
+				significant performance enhancements through hardware acceleration and optimizations 
+				<a href="#svg-canvas">[5]</a>. Whether the original trade-offs still hold, or 
+				whether these advancements altered the landscape of usage for each technology, 
+				is an open question that requires further research.
+		</p>
+  </section>
+
+  <section id="conclusion">
+    <h2>7. Conclusion</h2>
+
+    <p>
+				In this paper, we explored a fundamental question about the Web's design: 
+				<i>why does the web support both SVG and Canvas for graphics, and was the 
+				duplication wise?</i> The answer reveals important lessons about distributed 
+				systems architecture and the principles that guide the evolution of the Web 
+				as we know it.
+		</p>
+
+		<p>
+				SVG and Canvas serve complementary roles on the Web, each excelling in scenarios 
+				where the other falls short, and they represent two different architectural 
+				philosophies. SVG embodies a document-oriented approach, with declarative, 
+				self-describing, semantically meaningful markup that aligns naturally with 
+				CSS, JavaScript, and accessibility technologies. Canvas represents an 
+				application-oriented approach, with imperative, performance-focused, pixel-level 
+				control that empowers developers to create rich, dynamic graphics and real-time 
+				visualizations, but trades that for semantic transparency and accessibility. 
+				These fundamental differences ties back to core Web principles such as the 
+				Rule of Least Power, naming and linking, and partial understanding.
+		</p>
+
+		<p>
+				The history around the criticism of Canvas's introduction shows a legitimate 
+				debate around accessibility and standards adherence, all towards avoiding a 
+				growing complexity around the Web. Even though practical evidence demonstrates 
+				that each technology fills a necessary niche, SVG's DOM integration and 
+				independence of resolution make it ideal for logos, icons, responsive designs, 
+				interactive diagrams, and accessible visualizations. Canvas's immediate-mode 
+				rendering allows for high-performing games, simulations, real-time data visualizations 
+				and simulations, and pixel-level manipulation that would be overwhelmed in 
+				SVG's DOM-based architecture. Instead of viewing this as redundancy, the Web 
+				community should recognize it as a deliberate choice to embrace diversity in solutions 
+				for different use cases and developer needs.
+		</p>
+
+		<p>
+				The Web's decision to support both technologies reflects a broader commitment 
+				to evolution. The Web accumulates capabilities instead of removing them, allowing 
+				for multiple approaches to coexist and evolve. However, this comes at the cost 
+				of an increased complexity for developers and browser vendors, who now have the 
+				task of keeping and supporting two separate graphics models. The principle of 
+				evolution and versioning suggests that the Web should prefer extending its 
+				capabilities over deprecating them, and the coexistence of SVG and Canvas 
+				is a great example of this philosophy in action.
+		</p>
+
+		<p>
+				The key takeaway for developers and web designers is to understand the strengths 
+				and weaknesses of each technology in order to make an appropriate choice. With the 
+				help of the Rule of Least Power, it is possible to distinguish what should be 
+				a priority for the system and choose the least powerful tool that is sufficient for 
+				accomplishing the task at hand. Furthermore, it is also important to make a conscious 
+				decision around accessibility, ensuring that graphics are inclusive and usable by all 
+				Web users, even when using Canvas. As the Web continues to evolve, it is likely that 
+				both technologies will continue to coexist, each serving its purpose in the rich 
+				diversity of web graphics. 
+		</p>
+
+		<p>
+				Ultimately, the Web's support for both SVG and Canvas was neither a mistake 
+				not an accident, but a deliberate choice that reflects its principles, history, 
+				and commitment to evolution, acknowledging that graphics on the Web serve multiple 
+				purposes requiring different trade-offs. The Web's strength lies not in 
+				enforcing uniformity, but providing flexibility and choice for well-designed 
+				options that empowers developers with clear architectural principles as a 
+				guide. This analysis between SVG and Canvas demonstrates theoretical computer 
+				science and distributed systems principles manifested in real-world platform 
+				decisions, shedding light on the complex trade-offs shaping the tools billions 
+				of people use to create and consume visual content on the Web.
+		</p>
+  </section>
+
+  <section id="bibliography">
+    <h2>8. Bibliography</h2>
+    <ol>
+      <li id="svg-spec">
+        <strong>SVG 1.1 (Second Edition)</strong>, W3C Recommendation, 16 August 2011.
+        <br>
+        <a href="https://www.w3.org/TR/SVG11/intro.html" target="_blank">
+            https://www.w3.org/TR/SVG11/intro.html
+        </a>
+      </li>
+
+      <li id="canvas-wiki">
+        <strong>Canvas element</strong>, Wikipedia.
+        <br>
+        <a href="https://en.wikipedia.org/wiki/Canvas_element" target="_blank">
+            https://en.wikipedia.org/wiki/Canvas_element
+        </a>
+      </li>
+
+      <li id="canvas-html5">
+        <strong>4.8.11 The canvas element</strong>, HTML5 Specification, W3C Working Draft, 25 May 2011.
+        <br>
+        <a href="https://www.w3.org/TR/2011/WD-html5-20110525/the-canvas-element.html#the-canvas-element" target="_blank">
+            https://www.w3.org/TR/2011/WD-html5-20110525/the-canvas-element.html#the-canvas-element
+        </a>
+      </li>
+
+      <li id="least-power">
+        <strong>The Rule of Least Power</strong>, Tim Berners-Lee and Noah Mendelsohn, W3C TAG Finding, 23 February 2006.
+        <br>
+        <a href="https://www.w3.org/2001/tag/doc/leastPower.html" target="_blank">
+            https://www.w3.org/2001/tag/doc/leastPower.html
+        </a>
+      </li>
+
+      <li id="svg-canvas">
+        <strong>When to Use SVG vs. When to Use Canvas</strong>, Chris Coyier, CSS-Tricks, 12 November 2019.
+        <br>
+        <a href="https://css-tricks.com/when-to-use-svg-vs-when-to-use-canvas/" target="_blank">
+            https://css-tricks.com/when-to-use-svg-vs-when-to-use-canvas/
+        </a>
+      </li>
+
+      <li id="svg-charter">
+        <strong>Scalable Vector Graphics (SVG) Working Group Charter</strong>, W3C, 27 June 2024.
+        <br>
+        <a href="https://www.w3.org/2024/04/svg-wg.html" target="_blank">
+            https://www.w3.org/2024/04/svg-wg.html
+        </a>
+      </li>
+
+      <li id="geeksforgeeks">
+        <strong>Difference between SVG and HTML 5 Canvas</strong>, GeeksforGeeks, 12 July 2025.
+        <br>
+        <a href="https://www.geeksforgeeks.org/html/difference-between-svg-and-html-5-canvas/" target="_blank">
+            https://www.geeksforgeeks.org/html/difference-between-svg-and-html-5-canvas/
+        </a>
+      </li>
+
+    	<li id="medium-svg-canvas">
+        <strong>SVG Vs. Canvas: A Comparison</strong>, Gabriel Delight, Medium/Stack Anatomy,
+        1 May 2023.
+        <br>
+        <a href="https://medium.com/stackanatomy/svg-vs-canvas-a-comparison-1b58e6c84326" target="_blank">
+            https://medium.com/stackanatomy/svg-vs-canvas-a-comparison-1b58e6c84326 
+        </a>
+    	</li>
+
+			<li id="jointjs">
+        <strong>SVG versus Canvas: Choosing the right technology for your web applications</strong>,
+        James Williams, JointJS Blog, 23 August 2025.
+        <br>
+        <a href="https://www.jointjs.com/blog/svg-versus-canvas" target="_blank">
+            https://www.jointjs.com/blog/svg-versus-canvas
+        </a>
+      </li>
+
+			<li id="stkof-svg-canvas">
+        <strong>What is the difference between SVG and HTML5 Canvas?</strong>, Stack Overflow.
+        <br>
+        <a href="https://stackoverflow.com/questions/4996374/what-is-the-difference-between-svg-and-html5-canvas" target="_blank">
+            https://stackoverflow.com/questions/4996374/what-is-the-difference-between-svg-and-html5-canvas
+        </a>
+      </li>
+
+			<li id="sitepoint">
+        <strong>Canvas vs. SVG: Choosing the Right Tool for the Job</strong>, Maria Antonietta Perna, SitePoint, 24 February 2021.
+        <br>
+        <a href="https://www.sitepoint.com/canvas-vs-svg/" target="_blank">
+            https://www.sitepoint.com/canvas-vs-svg/
+        </a>
+      </li>
+
+			<li id="msdn-canvas-svg">
+        <strong>Working with Graphics on the Web: Canvas vs. SVG</strong>, Rachel Appel, 
+        MSDN Magazine, June 2012.
+        <br>
+        <a href="https://learn.microsoft.com/en-us/archive/msdn-magazine/2012/june/web-dev-report-working-with-graphics-on-the-web-canvas-vs-svg" target="_blank">
+            https://learn.microsoft.com/en-us/archive/msdn-magazine/2012/june/web-dev-report-working-with-graphics-on-the-web-canvas-vs-svg
+        </a>
+      </li>
+
+			<li id="cubet">
+        <strong>Placing the Difference Between Canvas & SVG in the Limelight</strong>, Cubet, 15 May 2015.
+        <br>
+        <a href="https://cubettech.com/resources/blog/canvas-vs-svg-weighing-the-differences-to-help-you-choose-the-best-one/" target="_blank">
+            https://cubettech.com/resources/blog/canvas-vs-svg-weighing-the-differences-to-help-you-choose-the-best-one/
+        </a>
+      </li>
+
+			<li id="raphael">
+        <strong>Raphaël (JavaScript)</strong>, Wikipedia.
+        <br>
+        <a href="https://en.wikipedia.org/wiki/Rapha%C3%ABl_(JavaScript_library)" target="_blank">
+            https://en.wikipedia.org/wiki/Rapha%C3%ABl_(JavaScript_library)
+        </a>
+      </li>
+
+			<li id="hackernews">
+        <strong>SVG has the opposite performance profile of Canvas</strong>, Hacker News discussion, August 2017.
+        <br>
+        <a href="https://news.ycombinator.com/item?id=15024190" target="_blank">
+            https://news.ycombinator.com/item?id=15024190
+        </a>
+      </li>
+
+			<li id="stkof-charts">
+        <strong>SVG vs HTML Canvas Based Charts</strong>, Stack Overflow.
+        <br>
+        <a href="https://stackoverflow.com/questions/28083421/svg-vs-html5-canvas-based-charts" target="_blank">
+            https://stackoverflow.com/questions/28083421/svg-vs-html5-canvas-based-charts
+        </a>
+      </li>
+
+			<li id="accessibility-paper">
+        <strong>The Accessibility of Data Visualizations on the Web for Screen Reader Users: 
+        Practices and Experiences During COVID-19</strong>, Danyang Fan, Alexa Fay Siu, et al.,
+        ACM Transactions on Accessible Computing, Vol. 16, No. 1, March 2023.
+        <br>
+        <a href="https://dl.acm.org/doi/pdf/10.1145/3557899" target="_blank">
+            https://dl.acm.org/doi/pdf/10.1145/3557899
+        </a>
+      </li>
+
+      <li id="canvas-accessibility">
+        <strong>A Novel Approach for Canvas Accessibility Problem in HTML 5</strong>,
+        Paniz Alipour Aghdam and Reza Ravanmehr, 2014.
+        <br>
+        <a href="https://arxiv.org/pdf/1402.4410v1" target="_blank">
+            https://arxiv.org/pdf/1402.4410v1
+        </a>
+      </li>
+
+			<li id="svg-access">
+				<strong>Accessibility Features of SVG</strong>, Charles McCathieNevile 
+				and Marja-Riitta Koivunen (W3C), 7 August 2000. 
+				<br>
+				<a href="https://www.w3.org/TR/2000/NOTE-SVG-access-20000807/" target="_blank">
+					https://www.w3.org/TR/2000/NOTE-SVG-access-20000807/
+				</a>
+			</li>
+
+			<li id="performance">
+				<strong>Performance of canvas versus SVG</strong>, Boris Smus, January 19 2009.
+				<br>
+				<a href="https://smus.com/canvas-vs-svg-performance/" target="_blank">
+					https://smus.com/canvas-vs-svg-performance/
+				</a>
+			</li>
+
+			<li id="html5-doctor">
+				<strong>video + canvas = magic</strong>, Tab Atkins Jr., HTML5 Doctor, October 20 2010.
+				<br>
+				<a href="https://html5doctor.com/video-canvas-magic/" target="_blank">
+					https://html5doctor.com/video-canvas-magic/
+				</a>
+			</li>
+
+			<li id="svg-wiki">
+				<strong>SVG</strong>, Wikipedia.
+				<br>
+				<a href="https://en.wikipedia.org/wiki/SVG" target="_blank">
+					https://en.wikipedia.org/wiki/SVG
+				</a>
+			</li>
+
+			<li id="hickson">
+				<strong>Extending HTML</strong>, Ian Hickson, December 7 2004.
+				<br>
+				<a href="https://ln.hixie.ch/?start=1089635050&count=1" target="_blank">
+					https://ln.hixie.ch/?start=1089635050&count=1
+				</a>
+			</li>
+
+			<li id="faulkner">
+				<strong>HTML5 Canvas Accessibility in Firefox 13</strong>, Steve Faulkner, 
+				June 6, 2012.
+				<br>
+				<a href="https://www.tpgi.com/html5-canvas-accessibility-in-firefox-13/" target="_blank">
+					https://www.tpgi.com/html5-canvas-accessibility-in-firefox-13/
+				</a>
+			</li>
+
+			<li id="w3c-debate">
+				<strong>Working Group Decision on ISSUE-74 canvas-accessibility and ISSUE-105 canvas-usemap</strong>,
+				W3C HTML Working Group, December 2010.
+				<br>
+				<a href="https://lists.w3.org/Archives/Public/public-html/2010Dec/att-0136/issues-74-and-105-decision.html" target="_blank">
+					https://lists.w3.org/Archives/Public/public-html/2010Dec/att-0136/issues-74-and-105-decision.html
+				</a>
+			</li>
+
+			<li id="w3c-email">
+				<strong>Working Group Decision on ISSUE-74 canvas-accessibility and ISSUE-105 canvas-usemap</strong>,
+				Maciej Stachowiak, W3C HTML Working Group, December 14 2010.
+				<br>
+				<a href="https://lists.w3.org/Archives/Public/public-html/2010Dec/0136.html" target="_blank">
+					https://lists.w3.org/Archives/Public/public-html/2010Dec/0136.html
+				</a>
+			</li>
+
+			<li id="d3js">
+				<strong>D3.js - Data-Driven Documents</strong>, D3.js Official Website.
+				<br>
+				<a href="https://d3js.org/" target="_blank">
+					https://d3js.org/
+				</a>
+			</li>
+
+			<li id="d3npm">
+				<strong>d3 vulnerabilities</strong>, Snyk.
+				<br>
+				<a href="https://security.snyk.io/package/npm/d3" target="_blank">
+					https://security.snyk.io/package/npm/d3
+				</a>
+			</li>
+
+			<li id="svg-report">
+				<strong>The State of SVG: 2025 Industry Report</strong>, SVG AI Research Team, 
+				September 22 2025.
+				<br>
+				<a href="https://www.svgai.org/blog/research/svg-industry-report-2025" target="_blank">
+					https://www.svgai.org/blog/research/svg-industry-report-2025
+				</a>
+			</li>
+
+			<li id="phaser">
+				<strong>Phaser - HTML5 Game Framework</strong>, Phaser Official Website.
+				<br>
+				<a href="https://phaser.io/" target="_blank">
+					https://phaser.io/
+				</a>
+			</li>
+
+			<li id="photoshop">
+				<strong>Photoshop's journey to the web</strong>, Nabeel Al-Shamma and Thomas Nattestad, 
+				October 26 2021.
+				<br>
+				<a href="https://web.dev/articles/ps-on-the-web" target="_blank">
+					https://web.dev/articles/ps-on-the-web
+				</a>
+			</li>
+
+			<li id="npmtrends">
+				<strong>chart.js vs d3</strong>, NPM Trends.
+				<br>
+				<a href="https://npmtrends.com/chart.js-vs-d3" target="_blank">
+					https://npmtrends.com/chart.js-vs-d3
+				</a>
+			</li>
+
+			<li id="webgpu">
+				<strong>WebGPU</strong>, World Wide Web Consortium (W3C), December 5 2025.
+				<br>
+				<a href="https://www.w3.org/TR/webgpu/" target="_blank">
+					https://www.w3.org/TR/webgpu/
+				</a>
+			</li>
+    </ol>
+  </section>
+
+</body>
+</html>
