@@ -288,6 +288,27 @@ const ptData: SiteData = {
         "Bootcamp virtual seletivo para líderes estudantis emergentes da América Latina.",
     },
   ],
+
+  blog: [
+    {
+      title: "SVG vs HTML5 Canvas",
+      kind: "Ensaio — Gráficos & arquitetura da web",
+      year: "2025",
+      blurb:
+        "Um artigo sobre por que a web precisa de SVG e Canvas — analisado pela Regra do Menor Poder, arquiteturas de documento versus aplicação e a preferência da web por evolutibilidade e compatibilidade futura.",
+      tags: ["HTML", "Escrita técnica", "Arquitetura web"],
+      href: "/blog/svg-vs-canvas/index.html",
+    },
+    {
+      title: "Summer of Sound",
+      kind: "Web — HTML/CSS feito à mão",
+      year: "2025",
+      blurb:
+        "Uma página escrita à mão com folhas de estilo Clássica/Moderna alternáveis, uma galeria com links do Spotify e uma playlist incorporada — uma carta de amor a um verão de jazz, blues e indie.",
+      tags: ["HTML", "CSS", "Folhas de estilo alternativas"],
+      href: "/blog/summer-of-sound/index.html",
+    },
+  ],
 };
 
 const pt: Locale = {
